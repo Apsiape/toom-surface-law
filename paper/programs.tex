@@ -1,0 +1,57 @@
+\section{The verification program}\label{app:programs}
+The folder \texttt{programs/} of the archive (\href{https://doi.org/10.5281/zenodo.25021353}{doi:10.5281/zenodo.25021353}) contains \texttt{toom\_check.py}, which recomputes the finite facts used in the proofs. It needs Python~3.8 or later and no other packages. Run \mbox{\texttt{python -I -B toom\_check.py}} in that folder. Every fact is computed by two complementary implementations in exact integer or rational arithmetic, the results are compared by assertion, and the program stops with an error if a check fails. The two implementations of a check share the model's inputs (the majority rule, the slack formulas and the stencils of Table~\ref{tab:squeeze}), so they guard against coding errors, not against errors in these inputs. The only floating-point numbers it prints are logarithms of exact fractions, for orientation.
+\begin{enumerate}[label=\arabic*.,leftmargin=1.7em]
+\item \emph{Local conflict lemma} (Lemma~\ref{lem:local}). Engine A evaluates the votes of all $729$ admissible parent tuples explicitly; engine B encodes each process on the three parents as a $3$-bit mask. Both find $42$ conflicts, $18$ with two faces differing from the reference and $24$ with three, each with reference vote plus.
+\item \emph{Noiseless triangle} (Remark~\ref{rem:noiseless}). Engine A runs the three face processes with the majority rule on a window that shrinks towards the north-east by one site per step, so that every value it uses is exact, and applies Definition~\ref{def:conflict}. Engine B counts the sites of $G_t$ with at most one parent in $G_{t-1}$, and the closed form of Remark~\ref{rem:noiseless} is evaluated directly. For steps $1$ to $64$ all three give the pattern $1,3,3,3,1,3,3,0$; engine A also confirms that each face process is its half-plane and that every conflict has two vanishing slacks.
+\item \emph{Exact coalescence on the $3\times3$ torus.} For $m=3$ the block length is $\ell_3=1$, and $\gamma_3=(2p)^9$ because a one-step map is constant exactly when no site takes the clean vote. The program also computes the probability $\gamma^{(2)}_3$ that two steps compose to a constant map; this is not the block probability $\gamma_3$ of~\eqref{eq:block}. Engine A enumerates the $3^9$ instruction fields of the first step and tests the second step on the image of all $512$ frames. Engine B uses monotonicity, under which a composed map is constant exactly when it sends the two constant frames to the same frame, and enumerates the $3^9$ joint states of these two frames after one step. The printed values of $-\log\gamma^{(2)}_3/m^2$ are for orientation only, not evidence of a scaling law.
+\item \emph{Covering arithmetic} (Lemma~\ref{lem:cover}). For $40\le m\le4096$ the program evaluates $T$, $l_T$, $r$ and the minimal slack on the terminal square in closed form (the slacks are affine, so the minimum is at a corner of the square); for $40\le m\le600$ it also checks the tiling site by site. It confirms $r\ge1$, $r\ge m/80$ for $m\ge82$, slacks at least $r$ and legs $l_T$ shorter~than~$m/2$.
+\item \emph{Front speeds} (Lemma~\ref{lem:speeds} and Table~\ref{tab:squeeze}). For Toom's rule and the rules \textsf{R}, \textsf{F}, \textsf{M} and \textsf{T}, engine A finds the minimal winning sets of the composed rule by checking every subset of its neighbourhood, and engine B pushes the two plus half-planes through the steps and reads off the shifts. Both give $\alpha(l)$ and $\beta(l)$ for $l\in\{x,y,x+y,x-y\}$. The identities $\alpha(l)=\beta(l)$ for Toom's rule and $g(l)=0$ for \textsf{T} hold for every $l$ by Section~\ref{sec:statements} and Table~\ref{tab:squeeze}; the program checks only these four directions.
+\end{enumerate}
+\medskip
+Everything else is proved in the text. The complete output of the program follows. In it, ``tick'' means step, ``upper copy'' and ``upper vote'' mean the reference $U$ and its vote, ``NEC'' is Toom's rule, and ``Noiseless growing triangle'' is the noiseless triangle of item~2.\par
+\medskip
+{\footnotesize
+\begin{verbatim}
+Finite checks for the Toom surface-law paper
+============================================================
+[1] Local conflict lemma
+    admissible parent tuples: 729 (engine A) = 729 (engine B)
+    conflict tuples:          42 (engine A) = 42 (engine B)
+    conflicts by number of faces differing from the upper copy: {2: 18, 3: 24}
+    every conflict has upper vote plus and at least two differing faces: yes
+[2] Noiseless growing triangle, ticks 1..64
+    conflicts per tick, first 16: [1, 3, 3, 3, 1, 3, 3, 0, 1, 3, 3, 3, 1, 3, 3, 0]
+    engine A (majority simulation) = engine B (triangle count) = closed form: yes
+    total 136 conflicts in 64 ticks, i.e. 17 per 8 ticks
+    every conflict is at a corner (two slacks zero): yes
+    without noise each face process is exactly its half-plane: yes
+[3] Exact coalescence on the 3 x 3 torus
+    p = 1/16: one tick (2p)^9 = 1/134217728
+             two ticks = 706134290901/576460752303423488
+             engines A and B agree: yes
+             -log(two ticks)/m^2 = 1.5125
+    p = 1/32: one tick (2p)^9 = 1/68719476736
+             two ticks = 1418114827635197/151115727451828646838272
+             engines A and B agree: yes
+             -log(two ticks)/m^2 = 2.0538
+[4] Covering arithmetic
+    40 <= m <= 4096: r >= 1, slacks on terminal square >= r, legs < m/2: yes
+    tiling checked site by site for 40 <= m <= 600 (engine A = closed form): yes
+    r >= m/80 for 82 <= m <= 4096: yes; at most 56 tiles per axis there
+    m =   40: T =   10, leg l_T =    5, r =   1, seeds K = 1600
+    m =  128: T =   32, leg l_T =   16, r =   3, seeds K = 1849
+    m =  256: T =   64, leg l_T =   32, r =   6, seeds K = 1849
+    m =  512: T =  128, leg l_T =   64, r =  12, seeds K = 1849
+    m = 1024: T =  256, leg l_T =  128, r =  25, seeds K = 1681
+    m = 4096: T = 1024, leg l_T =  512, r = 102, seeds K = 1681
+[5] Front speeds alpha(l), beta(l) and g = beta - alpha
+    NEC x: (0, 0, g=0); y: (0, 0, g=0); x+y: (1, 1, g=0); x-y: (0, 0, g=0)
+    R   x: (-1, 1, g=2); y: (1, -1, g=-2); x+y: (0, 0, g=0); x-y: (0, 0, g=0)
+    F   x: (0, 1, g=1); y: (0, -1, g=-1); x+y: (0, 0, g=0); x-y: (1, 1, g=0)
+    M   x: (1, 1, g=0); y: (0, 0, g=0); x+y: (2, 0, g=-2); x-y: (0, 2, g=2)
+    T   x: (1, 1, g=0); y: (-1, -1, g=0); x+y: (0, 0, g=0); x-y: (1, 1, g=0)
+    engines A (minimal winning sets) and B (half-plane images) agree: yes
+============================================================
+All checks passed.
+\end{verbatim}
+}

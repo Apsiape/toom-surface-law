@@ -1,0 +1,215 @@
+\section{Monotone eroders: proof of Theorem~\ref*{thm:B}}\label{sec:eroders}
+Throughout, $(X_n)$ is a perturbation with failure $\eps$ and floor $\varphi$ of an eroder $F=\nobreak F_P\circ\cdots\circ F_1$ (Definitions~\ref{def:eroder} and~\ref{def:perturbation}). Effective time $t$ is microscopic time $Pt$, and $B=\nobreak\{-PR,\dots,PR\}^2$ is the set of offsets an effective step can read.
+
+\subsection{Random maps, flags and the one-sided comparison}
+\paragraph{Two representations of one step.} At microscopic step $n$ and site $z$, let $\kappa(\omega)$ be the law of $X_n(z)$ given the previous values $\omega$ on $z+[-R,R]^2$, and $j=j(n)$. Since $\kappa(\omega)(f_j(\omega))\ge1-\eps$, we can write $\kappa(\omega)=(1-\eps)\delta_{f_j(\omega)}+\eps\nu(\omega)$ with a probability $\nu(\omega)$. Realize the step with independent \emph{flags} $\xi_{n,z}\sim\mathrm{Bernoulli}(\eps)$ and independent uniform variables: an unflagged site applies $f_j$, a flagged site samples from $\nu(\omega)$. Since every sign has probability at least $\varphi$, we can also write $\kappa(\omega)=\varphi\delta_++(1-\varphi)\nu'(\omega)$ and realize the step with independent \emph{reset atoms} $a_{n,z}\sim\mathrm{Bernoulli}(\varphi)$: a site with an atom writes $+$. Either representation, chosen step by step in advance, gives a family of independent random maps on frames whose composition has the law of the perturbation, for every initial frame simultaneously. We use the flag representation except at one reset step per trial.
+
+\paragraph{Effective sites.} The \emph{cone} of an effective space-time site $(z,t)$ is the set of microscopic site-steps $(w,n)$ with $P(t-1)<n\le Pt$ that can influence $X_{Pt}(z)$ given the frame at time $P(t-1)$. The site $(z,t)$ is \emph{potentially faulty} if its cone contains a flagged site-step. If it is not, the effective update at $z$ is $F$ applied to the effective frame at time $t-1$ on $z+\cN$. In all cases the effective update at $z$ is a function, common to all initial frames, of the effective frame at time $t-1$ on $z+B$.
+
+\begin{lemma}[Bounded overlap]\label{lem:overlap}
+There is $D=D(P,R)$ such that each effective site is potentially faulty with probability at most $D\eps$; any $n$ distinct effective sites are all potentially faulty with probability at most $(D\eps)^{n/D}$; and cones of sites at different effective times are disjoint.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} independence of the flags.
+A cone has at most $P(2PR+1)^2$ site-steps, and cones of $(z,t)$ and $(z',t)$ can meet only if $|z-z'|_\infty\le2PR$. Take $D\ge\max\{P(2PR+1)^2,(4PR+1)^2\}$. Among $n$ distinct sites choose greedily at least $n/D$ with pairwise disjoint cones; their flags are independent.
+\end{proof}
+
+The \emph{one-sided comparison} $V$ starts from all plus at effective time $0$ and sets $V_t(z)=-$ at potentially faulty sites and $V_t(z)=(FV_{t-1})(z)$ otherwise. By induction and monotonicity of $F$, every perturbation started from all plus satisfies $X_{Pt}\ge V_t$. The comparison is a nonincreasing function of the flags.
+
+\subsection{Marked paths}
+A \emph{backward path} of length $t$ from $(z,t)$ is $z_t=z,z_{t-1},\dots,z_0$ with $z_{s-1}-z_s\in B$. Its step $s$ is \emph{marked} if $(z_s,s)$ is potentially faulty or $V_{s-1}(z_s+u)=-$ for some $u\in\cN$. For $\delta\in(0,1]$ let $\mathcal L_\delta(z,t)$ be the event that every backward path of length $t$ from $(z,t)$ has at most $\delta t$ marked steps.
+
+\begin{lemma}[Marked paths for eroders]\label{lem:erpaths}
+For every $\delta\in(0,1]$ there is $\eps(\delta)>0$, depending only on $(f_j)$, $R$ and $\delta$, such that for $\eps\le\eps(\delta)$, on the plane and on $\tor_m$ with $t\le m/(4PR)$, $\P(\mathcal L_\delta(z,t)^c)\le3e^{-t}$ for all $z$ and $t\ge1$. Each event $\mathcal L_\delta(z,t)$ is decreasing in the flags.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:toomgraph} for $F$ with $W=V$; Lemma~\ref{lem:overlap}; the proof of Lemma~\ref{lem:paths}.
+If some path has more than $\delta t$ marked steps, then it has at least $\delta t/2$ steps with a potentially faulty child or at least $\delta t/2$ steps with a minus parent in $V$. In the first case the children are at distinct effective times, so their cones are disjoint, and the probability is at most $|B|^t2^t(D\eps)^{\delta t/2}$. In the second case argue as in Lemma~\ref{lem:paths}, with $|B|$ choices per step and $|\cN|$ choices of parent: the errors of $V$ in the sense of Section~\ref{sec:paths} are potentially faulty sites, so by Lemma~\ref{lem:overlap} a family of vertex-disjoint graphs with $b$ edges plus components has probability at most $(D\eps)^{b/(C_0D)}$, and the probability is at most $2\,(4|B||\cN|)^t\theta'^{\delta t/2}$ with $\theta'=2C_0(D\eps)^{1/(C_0D)}\le1/2$. Choosing $\eps$ small makes both terms at most $e^{-t}$ and $2e^{-t}$. On the torus with $t\le m/(4PR)$ every backward cone projects injectively, as in Lemma~\ref{lem:torus}. Monotonicity: more flags give more potentially faulty sites and a smaller $V$, hence more marks.
+\end{proof}
+
+\subsection{Discrepancies follow winning sets}
+Let $U$ and $X$ be driven by the same random maps, $U$ from all plus and $X$ from a frame that is plus outside a set $H$ (both at effective time $0$).
+
+\begin{lemma}[Discrepancy paths]\label{lem:discpaths}
+If $X_t(z)\ne U_t(z)$, then for every $A\in\cA$ there is a backward path of length $t$ from $(z,t)$ that ends in $H$ and along which every step $z_{s-1}-z_s\notin A$ is marked.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} monotonicity of $F$ and $V\le U$ (Section~\ref{sec:eroders}).
+At a discrepancy $(w,s)$, if the site is potentially faulty, the common update reads only $w+B$, so some parent in $w+B$ differs; step there (the step is marked). Otherwise both updates are $F$. Step to a differing parent in $w+A$ if there is one. If there is none, the parents in $w+A$ are common to both processes; if all were plus, both outputs would be plus because $A$ is winning; so one is minus in $U$, hence in $V\le U$, and the step is marked; step to any differing parent. Discrepancies at time $0$ lie~in~$H$.
+\end{proof}
+
+For a primitive $l$ let $L_l=\max_{u\in B}|l(u)|$, and let
+\[
+ \kappa_F=\min_{v\in\R^2}\max_{A\in\cA}\operatorname{dist}(v,\operatorname{conv}A).
+\]
+The minimum exists because the function is continuous and tends to infinity, and $\kappa_F>0$ because a point at which it vanished would lie in every $\operatorname{conv}A$. Put $C_F=2(1+3PR)/\kappa_F$.
+
+\begin{lemma}[Projection and extinction]\label{lem:projection}
+Suppose $X_t(z)\ne U_t(z)$ and every backward path of length $t$ from $(z,t)$ has at most $M$ marked steps. On the plane:
+\begin{enumerate}[thm,label=\textup{(\alph*)}]
+\item if $l(H)\subset[a,d]$ then $a-\alpha(l)t-2L_lM\le l(z)\le d-\beta(l)t+2L_lM$;
+\item if $H$ lies in a square of side $s$, $M\le\delta t+s$ and $6PR\delta\le\kappa_F$, then $t\le C_Fs$;
+\item $z$ lies within sup-distance $PRt$ of $H$.
+\end{enumerate}
+On $\tor_m$ the same holds for a lift $\tilde z$ of $z$, with $H$ replaced by the set $\tilde H$ of points of the lift of $H$ within sup-distance $PRt$ of $\tilde z$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:discpaths}.
+(a) Take $A$ with $\max_Al=\alpha(l)$ and its path; it has $M'\le M$ steps outside $A$, each changing $l$ by at most $L_l$, and $t-M'$ steps in $A$, each changing $l$ by at most $\alpha(l)\ge-L_l$. So the endpoint $w\in H$ has $a\le l(w)\le l(z)+t\alpha(l)+2L_lM$. The upper bound uses $A$ with $\min_Al=\beta(l)$ in the same way.
+(b) For each $A$, the endpoint $w_A$ of its path satisfies $w_A-z=k\bar a+\sum_{\rm exc}u$, with $k\ge t-M$ steps in $A$ of average $\bar a\in\operatorname{conv}A$ and at most $M$ other steps; since $|u|\le\sqrt2PR$, $|w_A-z-t\bar a|\le2\sqrt2PRM\le3PRM$. With $c$ the centre of the square, $|w_A-c|\le s$, so $v=(c-z)/t$ has $\operatorname{dist}(v,\operatorname{conv}A)\le(s+3PRM)/t$ for every $A$. Hence $\kappa_F\le(1+3PR)s/t+3PR\delta\le(1+3PR)s/t+\kappa_F/2$, and $t\le C_Fs$.
+(c) Each step moves at most $PR$ in sup-norm. On the torus, lift the paths of Lemma~\ref{lem:discpaths} to start at $\tilde z$; they end in $\tilde H$, and the arguments above apply verbatim.
+\end{proof}
+
+\begin{lemma}[Patching]\label{lem:patching}
+Let $H_1,\dots,H_n\subset\tor_m$ be disjoint, $\sigma$ a frame that is plus off $\bigcup_jH_j$, and $\sigma^{(j)}$ the frame equal to $\sigma$ on $H_j$ and plus elsewhere. Drive $X$ from $\sigma$, $X^{(j)}$ from $\sigma^{(j)}$ and $U$ from all plus with the same random maps, and let $\Delta^j_t=\{X^{(j)}_t\ne U_t\}$. If for every $t<t_1$ no set $z+B$ meets two different $\Delta^j_t$, then for $t\le t_1$ we have $X_t=X^{(j)}_t$ on $\Delta^j_t$ and $X_t=U_t$ off $\bigcup_j\Delta^j_t$. In particular, if every $\Delta^j_{t_1}$ is empty then $X_{t_1}=U_{t_1}$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} the effective update at $z$ is a common function of the frame on $z+B$.
+At $t=0$ this holds since $\Delta^j_0\subset H_j$. Suppose it holds at $t-1<t_1$. If $z+B$ meets some $\Delta^j_{t-1}$, the index $j$ is unique, and on $z+B$ the frame $X_{t-1}$ equals $X^{(j)}_{t-1}$ (on $\Delta^j_{t-1}$ by hypothesis, elsewhere because both equal $U_{t-1}$); so $X_t(z)=X^{(j)}_t(z)$. If $z+B$ meets no $\Delta^k_{t-1}$, then $X_{t-1}$, $U_{t-1}$ and every $X^{(k)}_{t-1}$ agree on $z+B$, so $X_t(z)=U_t(z)$ and $z\notin\bigcup_k\Delta^k_t$. A site of $\Delta^j_t$ falls under the first case with this $j$, and the sets $\Delta^j_t$ are disjoint because a common site would have $z+B$ meeting two of the sets at time $t-1$.
+\end{proof}
+
+A \emph{trial} of length $\ell=P(H+1)$, for a set $S$ and a number $H$ of effective steps, uses the flag representation at its first $P-1$ microscopic steps, the reset representation at step $P$, and the flag representation for the next $H$ periods. With probability $\varphi^{|S|}$ every site of $S$ has an atom at the reset step, independently of all flags; then the frame at the end of the first period is plus on $S$. Lemma~\ref{lem:blocks} holds verbatim for these random maps, since its proof uses only that disjoint blocks have independent maps.
+
+\subsection{Unequal speeds: proof of Theorem~\ref*{thm:B}(c)}\label{sec:bands}
+\begin{proposition}[Bands]\label{prop:bands}
+If $g=g(l)>0$ for a primitive $l$, there is $\eps_l>0$ such that for $\eps<\eps_l$ a trial of length $O(m)$ makes the composed map constant with probability at least $e^{-Cm}$, for all $m\ge1$. Hence $\tau_m\le e^{Cm}$.
+\end{proposition}
+\begin{proof}
+\emph{Inputs:} Lemmas~\ref{lem:erpaths}, \ref{lem:discpaths}, \ref{lem:projection}(a), \ref{lem:patching} and~\ref{lem:blocks}; Harris's inequality \cite{harris60}.
+Write $L=L_l$, $\alpha=\alpha(l)$, $\beta=\beta(l)$, and put $\delta=g/(8L)$, so that $4L\delta\le g/2$, and $\eps_l=\min\{\eps(\delta),1/2\}$. Let $W=2L+1$ and $Q=\lceil(16PR+8L)/g\rceil+2$. The map $z\mapsto l(z)\bmod m$ sends $\tor_m$ onto $\Z/m\Z$, and each level has exactly $m$ sites because $l$ is primitive. Split $\Z/m\Z$ cyclically into $Q$ consecutive blocks of $\lfloor m/Q\rfloor$ or $\lceil m/Q\rceil$ levels; in each block the first $W$ levels form a \emph{strip} and the remaining levels a \emph{band}. Let $S$ be the union of the strips, so $|S|=QWm$, and let $H=\lceil2(m/Q+2)/g\rceil$. Every band has at most $m/Q+1$ levels, $gH/2\ge m/Q+2$, and for $m\ge m_l$ we have $H\le m/(4PR)$ and $(m/Q+1)+2L(H+1)<m$, so a band and its lifts are separated by more than $2L(H+1)$ in $l$.
+
+For $1\le t<H$ let $\mathcal T_t$ be the set of sites whose level is within cyclic distance $2L(t+1)$ of a strip level, and let $\mathcal T_H=\tor_m$. Let $\mathcal L=\bigcap_{t=1}^H\bigcap_{z\in\mathcal T_t}\mathcal L_\delta(z,t)$, for effective steps after the reset.
+
+\emph{On $\mathcal L$ every frame $\sigma$ that is plus on $S$ is mapped to $U_H$.} Apply Lemma~\ref{lem:patching} with the bands as $H_j$. Suppose that at some $t<H$ a set $z+B$ meets $w_1\in\Delta^j_t$ and $w_2\in\Delta^k_t$ with $j\ne k$. At $t=0$ this is impossible: distinct bands are more than $2L$ levels apart, and the levels of $w_1,w_2$ differ by at most $2L$. For $t\ge1$, Lemma~\ref{lem:discpaths} gives backward paths from $w_1$ to band $j$ and from $w_2$ to band $k$, each changing the level by at most $Lt$. The walk from band $j$ through the levels of $w_1$ and $w_2$ to band $k$ has length at most $2L(t+1)<m$ and joins two different bands, so it covers a whole strip; hence $w_1,w_2\in\mathcal T_t$, and $\mathcal L_\delta(w_i,t)$ holds.
+
+Take lifts of $w_1,w_2$ within sup-distance $2PR$ of each other. By Lemma~\ref{lem:projection}(a) with $M=\delta t$, their $l$-values lie in ${[a-\alpha t-2L\delta t,\,d-\beta t+2L\delta t]}$ and ${[a'-\alpha t-2L\delta t,\,d'-\beta t+2L\delta t]}$, where $[a,d]$ and $[a',d']$ are lifted band intervals belonging to different bands (the set $\tilde H$ of Lemma~\ref{lem:projection} lies in one lifted band interval, because its $l$-values are within $Lt$ of the lifted site and lifted copies of a band are more than $2L(H+1)$ apart). Two distinct lifted band intervals with $d<a'$ have $a'-d\ge W+1$, so the two intervals above are at distance at least $W+1+gt-4L\delta t>2L$, while the two $l$-values differ by at most $2L$. This contradiction verifies the hypothesis of Lemma~\ref{lem:patching} with $t_1=H$.
+
+At $t=H$ every site is tested, and the interval $[a-\alpha H-2L\delta H,\,d-\beta H+2L\delta H]$ is empty because $d-a<m/Q+2\le gH/2\le(g-4L\delta)H$. So every $\Delta^j_H$ is empty and $X_H=U_H$.
+
+\emph{Probability.} Each $\mathcal L_\delta(z,t)$ is decreasing in the independent flags (Lemma~\ref{lem:erpaths}), so by Harris's inequality $\P(\mathcal L)\ge\prod\P(\mathcal L_\delta(z,t))$. Let $h_t$ be the supremum of $-\log\P(\mathcal L_\delta(z,t))$ over all $m$ with $t\le m/(4PR)$, the range of Lemma~\ref{lem:erpaths} that contains every tested pair, and all $z\in\tor_m$. For $t\ge2$, $\P(\mathcal L_\delta^c)\le3e^{-t}\le1/2$ gives $h_t\le6e^{-t}$. For $t=1$, the event holds if the cone of the site has no flag, because $V_0$ is all plus; this has probability at least $(1-\eps)^D\ge2^{-D}$. Since $|\mathcal T_t|\le Q(W+4L(t+1)+1)m$,
+\[
+ -\log\P(\mathcal L)\le\sum_{t=1}^{H-1}Q(W+4L(t+1)+1)m\,h_t+m^2h_H\le C'm+6m^2e^{-H}\le C''m .
+\]
+The reset is independent of the flags, so a trial succeeds with probability at least $\varphi^{QWm}e^{-C''m}$. For $m<m_l$, a single step at which every site has an atom makes the map constant, with probability $\varphi^{m^2}$. Lemma~\ref{lem:blocks} finishes the proof.
+\end{proof}
+
+\subsection{Carpets: proof of Theorem~\ref*{thm:B}(a) and~(b)}\label{sec:carpet}
+\begin{proposition}[Carpets]\label{prop:carpet}\leavevmode
+\begin{enumerate}[thm,label=\textup{(\alph*)}]
+\item There is an odd $B_F\ge3$ such that, for $\eps$ below a threshold, the trial below succeeds with probability at least
+\[
+ \exp(-Cm^{d_F}(\log(m+1))^{2-d_F}),\qquad\textup{where }d_F=\log(B_F^2-1)/\log B_F.
+\]
+\item If $g(x)=g(y)=0$, then for every integer $b\ge3$ and for $\eps$ below a threshold depending on $b$, the trial below succeeds with probability at least
+\[
+ \exp(-C_bm^{d_b}(\log(m+1))^{2-d_b}),\qquad\textup{where }d_b=\log(4b-4)/\log b.
+\]
+\end{enumerate}
+\end{proposition}
+
+\paragraph{The construction.} Write $\bar b$ for $B_F$ in case~(a) and for $b$ in case~(b). Fix $\delta$ (below), a number $Q_0$ of top squares per axis, $t_0=\nobreak\lceil3\log(m+1)\rceil$ and a minimal elementary length $\ell_{\min}=\lceil c_*t_0\rceil$, with $c_*$ and $Q_0$ depending only on $F$, $R$ and $\bar b$. Let $k$ be the largest integer with $\ell:=\lfloor m/(Q_0\bar b^k)\rfloor\ge\ell_{\min}$ (for $m$ large). Split each axis into $Q_0\bar b^k$ consecutive \emph{elementary intervals} of length $\ell$ or $\ell+1$, and group them into $Q_0$ top intervals of $\bar b^k$ elementary intervals each. A \emph{level-$j$ square} is a product of two groups of $\bar b^j$ consecutive elementary intervals, aligned with the grouping. Starting from the $Q_0^2$ top squares (level $k$), subdivide each level-$j$ square, $j\ge1$, into $\bar b\times\bar b$ level-$(j-1)$ squares. In case~(a) the central child is a \emph{hole} and we recurse in the other $B_F^2-1$ children; in case~(b) the central $(b-2)\times(b-2)$ block of children is a hole and we recurse in the $4b-4$ boundary children. The retained level-$0$ squares form the reset set $S$; its complement is the union of the holes.
+
+\emph{Size.} With $N=B_F^2-1$ or $4b-4$ and $d=d_F$ or $d_b$,
+\[
+ |S|\le Q_0^2N^k(\ell+1)^2,\qquad N^k=(\bar b^k)^{d}\le(m/(Q_0\ell))^{d}.
+\]
+Maximality of $k$ gives $\ell<\bar b(\ell_{\min}+1)$, so $\ell=O(\log(m+1))$ and $|S|\le Cm^d(\log(m+1))^{2-d}$.
+
+\emph{Holes.} A hole made at level $j$ has long side $s\le2\bar b^{j}\ell$ and short side at least $\ell$; it lies at sup-distance at least $(B_F-1)s/4$ in case~(a), and $s/(2(b-2))$ in case~(b), from the complement of the level-$j$ square that contains it. Of two distinct holes, the one made at the lower level, or either one at equal levels, has its level square disjoint from the other hole, because the recursion never enters a hole. Hence two distinct holes with long sides $s_i,s_j$ are at periodic sup-distance at least $(B_F-1)\min(s_i,s_j)/4$ in case~(a) and $\min(s_i,s_j)/(2b)$ in case~(b). Every hole has long side between $\ell_{\min}$ and $2m/Q_0$.
+
+\emph{The trial.} Reset $S$, then run $H'=\lceil2C_Fm/Q_0\rceil+1$ effective steps; $H'$ exceeds $C_F$ times every long side. Let $\mathcal L'=\bigcap_{z\in\tor_m}\bigcap_{t_0\le t\le H'}\mathcal L_\delta(z,t)$. On $\mathcal L'$, every backward path of length $t\le H'$ has at most $M_t=\delta t+t_0$ marked steps (for $t<t_0$ trivially). We take $Q_0\ge16PRC_F+8$ and $m$ large, so that $H'\le m/(4PR)$ and the copies of a hole are more than $2PRH'$ apart; then Lemma~\ref{lem:projection} applies on the torus.
+
+\begin{proof}[Proof of Proposition~\ref{prop:carpet}]
+\emph{Inputs:} Lemmas~\ref{lem:erpaths}, \ref{lem:projection}, \ref{lem:patching} and~\ref{lem:blocks}.
+Apply Lemma~\ref{lem:patching} with the holes as the sets $H_i$, for any frame $\sigma$ that is plus on $S$. On $\mathcal L'$, since every hole has long side $s_i\ge\ell_{\min}\ge t_0$, we have $M_t\le\delta t+s_i$; with $6PR\delta\le\kappa_F$, Lemma~\ref{lem:projection}(b) shows $\Delta^i_t=\emptyset$ for $t>C_Fs_i$, in particular at $t=H'$. While two deviations $\Delta^i_t,\Delta^j_t$ are both nonempty, $t\le C_F\mu$, where $\mu=\min(s_i,s_j)$.
+
+\emph{Case~(a).} By Lemma~\ref{lem:projection}(c) each $\Delta^i_t$ lies within $PRC_F\mu$ of its hole, so the two are at distance at least $\bigl((B_F-1)/4-2PRC_F\bigr)\mu$. Choose $B_F$ odd with $(B_F-1)/4\ge2PRC_F+1$, $\delta=\kappa_F/(6PR)$ and $c_*=2PR+1$, so that $\ell_{\min}\ge t_0$ and $\ell_{\min}>2PR$; the distance exceeds $2PR$, so no $z+B$ meets both.
+
+\emph{Case~(b).} Let $\alpha_1=\alpha(x)=\beta(x)$ and $\alpha_2=\alpha(y)=\beta(y)$. Lemma~\ref{lem:projection}(a) for $l=x$ and $l=y$ (with $L_x=L_y=PR$) shows that $\Delta^i_t$ lies in the translate of hole $i$ by $-t(\alpha_1,\alpha_2)$, enlarged by $2PRM_t$ in sup-norm. The translation is the same for all holes, so the distance between $\Delta^i_t$ and $\Delta^j_t$ is at least $\mu/(2b)-4PR(\delta C_F\mu+t_0)$. Choose $\delta=\min\{\kappa_F/(6PR),1/(32bPRC_F)\}$ and $c_*=32bPR$; then $4PR\delta C_F\mu\le\mu/(8b)$ and $4PRt_0\le\ell_{\min}/(8b)\le\mu/(8b)$, and the distance is at least $\mu/(4b)\ge8PRt_0>2PR$.
+
+In both cases Lemma~\ref{lem:patching} gives $X_{H'}=U_{H'}$ for every frame that is plus on $S$. By Lemma~\ref{lem:erpaths}, for $\eps\le\eps(\delta)$, $\P(\mathcal L'^c)\le m^2\sum_{t\ge t_0}3e^{-t}\le6m^2(m+1)^{-3}\le1/2$ for $m\ge12$. The trial therefore succeeds with probability at least $\tfrac12\varphi^{|S|}$, and small $m$ are handled by a full reset as before.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(a)--(c)]
+\emph{Inputs:} Propositions~\ref{prop:bands} and~\ref{prop:carpet}; Lemma~\ref{lem:blocks}.
+Part~(c) is Proposition~\ref{prop:bands}. Proposition~\ref{prop:carpet} and Lemma~\ref{lem:blocks}, with trials of length $P(H'+1)=O(m)$, give
+\[
+ \tau_m\le\exp(Cm^d(\log(m+1))^{2-d})
+\]
+with $d=d_F<2$ in general and $d=d_b$ under equal coordinate speeds. Since $d_b\to1$ as $b\to\infty$, for $\eta>0$ choose $b$ with $d_b<1+\eta$; then $m^{d_b}(\log(m+1))^{2-d_b}\le C_\eta m^{1+\eta}$, which gives~(b) with $\eps_\eta$ the threshold for this $b$.
+\end{proof}
+
+\subsection{Two-sided eroders: proof of Theorem~\ref*{thm:B}(d)}
+\begin{lemma}[Front speeds]\label{lem:speeds}\leavevmode
+\begin{enumerate}[thm,label=\textup{(\roman*)}]
+\item $F$ maps the plus half-plane $\{l\le h\}$ to $\{l\le h-\alpha(l)\}$ and $\{l\ge h\}$ to $\{l\ge h-\beta(l)\}$. If $F=F_2\circ F_1$, then $\alpha$ and $\beta$ of $F$ are the sums of those of $F_1$ and $F_2$.
+\item For the sign-reversed rule $F^*(\sigma)=-F(-\sigma)$ we have $\alpha^*(l)=\beta(l)$ and $\beta^*(l)=\alpha(l)$; hence $g^*=-g$. Also $g(-l)=g(l)$.
+\item An AND step on a stencil $U$ (plus iff all of $z+U$ is plus) has $\alpha(l)=\max_Ul$ and $\beta(l)=\min_Ul$; an OR step on $W$ (plus iff some site of $z+W$ is plus) has $\alpha(l)=\min_Wl$ and $\beta(l)=\max_Wl$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} monotonicity of $f$.
+(i) $(F\sigma)(z)=+$ exactly when the plus set of $\sigma$ in $z+\cN$ contains some $z+A$ with $A\in\cA$. For $\sigma=+$ on $\{l\le h\}$ this means $\min_A\max_{u\in A}l(z+u)\le h$, that is $l(z)\le h-\alpha(l)$; the other half-plane is the same with $\beta$. Composition follows by applying the half-plane maps in turn. (ii) $-\sigma$ is plus on $\{l\ge h+1\}$ when $\sigma$ is plus on $\{l\le h\}$; by~(i) $F(-\sigma)$ is plus exactly on $\{l\ge h+1-\beta(l)\}$, so $F^*(\sigma)$ is plus on $\{l\le h-\beta(l)\}$; similarly for the other half-plane. From the definitions $\alpha(-l)=-\beta(l)$ and $\beta(-l)=-\alpha(l)$. (iii) The AND step has the single minimal winning set $U$, the OR step the singletons of $W$.
+\end{proof}
+
+\begin{proposition}[Lower bound for two-sided eroders]\label{prop:lower}
+If $F$ is two-sided, there is $\eps_1>0$ such that for every $\eps<\eps_1$ there are $c=c(\eps)>0$ and $m_0=m_0(\eps)$ for which, for all $m\ge m_0$, the two constant frames as loading and the sign at one fixed site as reader keep the bit at every time $t\le e^{cm}$.
+\end{proposition}
+\begin{proof}
+\emph{Inputs:} \cite[Theorem~1]{dmp12}; Lemma~\ref{lem:toomgraph}; Lemma~\ref{lem:overlap}.
+\emph{Independent effective flags.} Realize each microscopic flag as the AND of $D$ independent Bernoulli$(\eps^{1/D})$ bits. A microscopic site-step of period $t$ can influence only effective sites $(z,t)$ within sup-distance $PR$, so it lies in the cones of at most $(2PR+1)^2\le D$ effective sites; give each of them a different bit. Let $\kappa'_{t,z}$ be the OR of the bits given to $(z,t)$. If $(z,t)$ is potentially faulty, some flag in its cone is set, all its bits are $1$, and so $\kappa'_{t,z}=1$. Different effective sites receive disjoint sets of at most $D$ bits, so the $\kappa'$ are independent with $\P(\kappa'=1)\le\bar\eps:=D\eps^{1/D}$; raising each with independent extra randomness gives independent flags $\kappa_{t,z}\ge\kappa'_{t,z}$ with $\P(\kappa_{t,z}=1)=\bar\eps$.
+
+\emph{A homogeneous lower process.} Let $W^{[r]}$ start from all plus at effective time $r$ and set
+\[
+ W^{[r]}_t(z)=\begin{cases}-&\kappa_{t,z}=1,\\ (FW^{[r]}_{t-1})(z)&\text{otherwise.}\end{cases}
+\]
+As for $V$, the perturbation started from all plus satisfies $X_{Pt}\ge W^{[0]}_t$. On the plane, $W^{[r]}$ is a probabilistic cellular automaton with deterministic part $F$, error probability $\bar\eps$ in the sense of assumption~(A1) of \cite{dmp12}, and decoupling parameter $0$ in~(A2): its law at $z$ depends on the parents only through the value of $F$, and replacing one parent by that value does not change it, by monotonicity, so the two laws compared in~(A2) coincide. The all-plus frame belongs to the class of initial laws of \cite[Theorem~1]{dmp12}, which therefore gives constants $C$ and $\sigma_0<1$ with $|\pi_t-\pi_\infty|\le C\sigma_0^t$ for $\bar\eps$ small, where $\pi_t$ is the probability of a minus at the origin after $t$ steps from all plus and $\pi_\infty=\lim_t\pi_t$. That theorem gives $C$ and $\sigma_0$ for each fixed noise level, so they depend on $\eps$ through $\bar\eps$, and so do $c$ and $m_0$ below. The errors of $W^{[r]}$ are flagged sites, so by Lemma~\ref{lem:toomgraph} for $F$, $\pi_t\le\sum_{k\ge0}C_0^{k+1}\bar\eps^{(k+1)/C_0}\le1/(12|B|)$ for all $t$ when $\bar\eps$ is small.
+
+\emph{Telescoping on the torus.} Let $s=\lfloor m/(8PR)\rfloor$, so that cones of depth $2s$ project injectively. For effective times $r\le r'$ with $T-r\le2s$, monotonicity gives $W^{[r]}_T\le W^{[r']}_T$, and
+\[
+ \P\bigl(W^{[r]}_T(z)\ne W^{[r']}_T(z)\bigr)=\pi_{T-r}-\pi_{T-r'}\le2C\sigma_0^{T-r'}.
+\]
+Two such processes that agree at some time agree afterwards. For $T\ge s$ take $r_i=is$ for $0\le i\le n$, where $n$ is the largest integer with $ns\le T-s$, and $r_{n+1}=T-s$. Comparing $W^{[r_i]}$ and $W^{[r_{i+1}]}$ on the whole torus at time $r_{i+1}+s\le T$ gives
+\[
+ \P\bigl(W^{[0]}_T\ne W^{[T-s]}_T\bigr)\le(T/s+1)\cdot2Cm^2\sigma_0^{s}.
+\]
+Since $W^{[T-s]}_T(z)$ has the planar law,
+\[
+ \P\bigl(W^{[0]}_T(z)=-\bigr)\le1/(12|B|)+(T/s+1)\cdot2Cm^2\sigma_0^s\le1/(6|B|)
+\]
+for $T\le e^{cm}$ with $0<c<\log(1/\sigma_0)/(8PR)$ and $m\ge m_0$, where $m_0$ depends on $C$, $\sigma_0$ and $c$ besides $P$ and $R$; for $T<s$ the bound $\pi_T\le1/(12|B|)$ applies directly.
+
+\emph{Reading at any microscopic time.} At microscopic time $PT+i$, $0\le i<P$, the value at $z$ is plus if the effective frame at time $T$ is plus on $z+B$ and the partial cone of $(z,\cdot)$ has no flag, because every $f_j$ maps the all-plus input to plus. So the read is minus with probability at most $|B|/(6|B|)+D\eps\le1/3$ for small $\eps$. The minus loading is handled by the same argument for $F^*$, which is an eroder, applied to the sign-reversed perturbation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}(d)]
+\emph{Inputs:} Theorem~\ref{thm:B}(b), (c); Lemma~\ref{lem:speeds}(ii); Proposition~\ref{prop:lower}.
+The lower bound, for every two-sided eroder, is Proposition~\ref{prop:lower}. If $g(l)=0$ for all $l$, then~(b) applies. Otherwise take $l$ with $g(l)\ne0$. If $g(l)>0$, part~(c) applies to $F$. If $g(l)<0$, then $F^*$ is an eroder with $g^*(l)>0$ (Lemma~\ref{lem:speeds}(ii)); reversing all signs maps the perturbation of $F$ to a perturbation of $F^*$ with the same failure and floor, and maps loadings and readers bijectively, so the lifetimes agree and~(c) for $F^*$ gives $\tau_m\le e^{Cm}$.
+\end{proof}
+
+\subsection{The squeezing rules: proof of Theorem~\ref*{thm:B}(e)}
+Lake and Ro define their rules by alternating an OR step and an AND step \cite[Eqs.~(3), (7) and (10)--(12)]{lr25}. With $\hat x=e_1$ and $\hat y=e_2$, the stencils are listed in Table~\ref{tab:squeeze}. The first step is the one used at even times in \cite[Eqs.~(3) and (10)--(12)]{lr25}; the general form \cite[Eq.~(7)]{lr25} puts the AND step at even times. Nothing below depends on this order: $\alpha$, $\beta$ and $g$ add over the two steps (Lemma~\ref{lem:speeds}(i)), and since $(F_1\circ F_2)^{n+1}=F_1\circ(F_2\circ F_1)^n\circ F_2$, where each step maps a finite island of minus to a finite island or to the all-plus frame and fixes the all-plus frame, $F_1\circ F_2$ is an eroder whenever $F_2\circ F_1$ is, and likewise for the sign-reversed rules.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Rule & first step & second step & front speeds by Lemma~\ref{lem:speeds} & $g$\\
+\midrule
+\textsf{R} & AND on $\{e_2,0,-e_2\}$ & OR on $\{e_1,0,-e_1\}$ & $l=x$: $\alpha=-1$, $\beta=1$ & $g(x)=2$\\
+\textsf{F} & OR on $\{e_1,-e_1-e_2\}$ & AND on $\{e_1+e_2,-e_2\}$ & $l=x$: $\alpha=0$, $\beta=1$ & $g(x)=1$\\
+\textsf{M} & OR on $\{e_1,e_2\}$ & AND on $\{e_1,-e_2\}$ & $l=x-y$: $\alpha=0$, $\beta=2$ & $g(x-y)=2$\\
+\textsf{T} & OR on $S_{\mathsf T}$ & AND on $S_{\mathsf T}$ & every $l$: $\alpha=\beta$ & $g\equiv0$\\
+\bottomrule
+\end{tabular}
+\caption{The squeezing rules of \cite{lr25} as compositions of two steps, with $S_{\mathsf T}=\{0,e_1,-e_2\}$. By Lemma~\ref{lem:speeds}(i), (iii), $g(l)=\operatorname{width}_l(W)-\operatorname{width}_l(U)$ for an AND step on $U$ and an OR step on $W$, where $\operatorname{width}_l(U)=\max_Ul-\min_Ul$; the order of the two steps does not matter. For \textsf{T} the two stencils agree, so $g(l)=0$ for every $l$ by this formula. Appendix~\ref{app:programs} recomputes the entries for $l\in\{x,y,x+y,x-y\}$ in two ways.}\label{tab:squeeze}
+\end{table}
+
+\emph{Two-sidedness.} By Toom's criterion it suffices to exhibit winning sets whose convex hulls have empty intersection, since their minimal winning subsets have smaller hulls. Write the composite of an AND on $U$ after an OR on $W$ as $(F\sigma)(0)=\bigwedge_{u\in U}\bigvee_{w\in W}\sigma(u+w)$, whose winning sets are the sets meeting every $u+W$, and the composite of an OR on $W$ after an AND on $U$ as $\bigvee_{w\in W}\bigwedge_{u\in U}\sigma(w+u)$, whose winning sets contain some $w+U$; the sign-reversed rule exchanges AND and OR.
+\begin{itemize}
+\item \textsf{R}: the sets $w+\{e_2,0,-e_2\}$ with $w=\pm e_1$ are disjoint vertical segments; for the sign-reversed rule, the sets $\{(-1,1),(0,1),(1,1)\}$ and $\{(-1,-1),(0,-1),(1,-1)\}$ meet every $w+\{e_2,0,-e_2\}$ and lie on the lines $y=\pm1$.
+\item \textsf{F}: $\{(2,1),(1,-1)\}$ and $\{(0,0),(-1,-2)\}$ meet both $(1,1)+W$ and $(0,-1)+W$, and are separated by $x=1/2$; for the sign-reversed rule, $(1,1)+W=\{(2,1),(0,0)\}$ and $(0,-1)+W=\{(1,-1),(-1,-2)\}$ lie on the parallel lines $x-2y=0$ and $x-2y=3$.
+\item \textsf{M}: $\{(2,0),(1,-1)\}$ and $\{(1,1),(0,0)\}$ meet both $e_1+W$ and $-e_2+W$, and lie on $x-y=2$ and $x-y=0$; for the sign-reversed rule, $e_1+W$ and $-e_2+W$ lie on the lines $x+y=2$ and $x+y=0$.
+\item \textsf{T}: the three sets $u+S_{\mathsf T}$ with $u\in S_{\mathsf T}$ are winning for the rule and for its sign reversal. Their hulls meet pairwise only in the points $(1,0)$, $(0,-1)$ and $(1,-1)$, none of which lies in~all~three.
+\end{itemize}
+Each of \textsf{R}, \textsf{F} and \textsf{M} is therefore a two-sided eroder with $g\ne0$, and the second case of~(d) applies; \textsf{T} is a two-sided eroder with $g\equiv0$, and~(b) and the lower bound of~(d) apply. The noise of \cite[Eq.~(1)]{lr25}, which with probability $p$ replaces a site by a random sign with bias $\vartheta\in(-1,1)$, is a perturbation with $\eps=p$ and floor $p(1-|\vartheta|)/2$.

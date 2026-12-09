@@ -1,0 +1,127 @@
+\section{One block: covering, domination and the price of repairs}\label{sec:block}
+Throughout this section $m\ge40$, $T=T_m=\lfloor m/4\rfloor$, $l=l_T=2a_T-b_T$ and $r=\lfloor l/5\rfloor$.
+
+\subsection{Covering the torus by triangles}
+\begin{lemma}[Covering]\label{lem:cover}\leavevmode
+\begin{enumerate}[thm,label=\textup{(\alph*)}]
+\item $r\ge1$, and $r\ge m/80$ when $m\ge82$.
+\item Split each axis of $\tor_m$ into $J=\lceil m/r\rceil$ consecutive intervals of length at most $r$. For a tile with lower-left corner $(x_0,y_0)$ let the seed be the lifted site $s$ and let its \emph{terminal square} be $Q_s$, where
+\[
+ s=(x_0,y_0)+(2r-1-a_T)(1,1),\qquad Q_s=s+\{(a_T-\rho_1,a_T-\rho_2):r\le\rho_1,\rho_2\le2r-1\}.
+\]
+Then $Q_s$ equals ${(x_0,y_0)+\{0,\dots,r-1\}^2}$ and contains the tile, and every $z\in Q_s$ has all three slacks of the triangle of $s$ at least $r$ at time $T$.
+\item The number of seeds is $K=J^2$, and $K\le80^2$ when $m\ge82$. Distinct tiles have seeds with distinct images in $\tor_m$.
+\item For $t\le T$ each triangle $G_t$ has legs shorter than $m/2$, so its projection to $\tor_m$ is injective.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} the definitions of $a_t,b_t$ and the slacks (Section~\ref{sec:faces}).
+From the floors, we have ${l_T\ge T/2-3/4}$ and ${T\ge m/4-3/4}$, so
+\[
+ l_T\ge m/8-9/8\quad\text{and}\quad r\ge l_T/5-4/5\ge m/40-41/40\ge m/80\quad\text{for }m\ge82.
+\]
+For $m\ge40$, $T\ge10$; $l_{10}=5$, $l_{11}=6$, and $l_T\ge T/2-3/4>5$ for $T\ge12$, so $r\ge1$. This gives (a), and (c) follows. The range $m\ge40$ is a convenient uniform one, not a necessary one: $r\ge1$ also for $28\le m\le31$ (where $T=7$ and $l_T=5$), while $r=0$ for $32\le m\le39$. In (b), $\rho_1,\rho_2\le2r-1$ and $l_T\ge5r$ give the first bound below; in (d), the bound on $l_t$ in Section~\ref{sec:faces} gives the second ($l_t$ itself is not monotone in $t$: $l_{15}=9>l_{16}=8$):
+\[
+ \rho_3=l_T-\rho_1-\rho_2\ge r+2,\qquad l_t\le t/2+2\le T/2+2<m/2.
+\]
+Appendix~\ref{app:programs} also checks (a), (b) and the bound on $K$ for $40\le m\le4096$, and the tiling site by site for $m\le600$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.5,every node/.style={font=\small}]
+\draw[black!30] (0,0) grid (10,10);
+\begin{scope}
+\clip (0,0) rectangle (10,10);
+\fill[black!14] (7,6)--(2,6)--(7,1)--cycle;
+\draw[thick] (7,6)--(2,6)--(7,1)--cycle;
+\draw[densely dotted,thick] (4,8)--(-1,8)--(4,3)--cycle;
+\draw[densely dotted,thick] (11,8)--(9,8)--(11,6);
+\end{scope}
+\fill[pattern=north east lines] (5,4) rectangle (6,5);
+\draw[very thick] (5,4) rectangle (6,5);
+\draw[very thick] (2,6) rectangle (3,7);
+\draw[thick] (8.25,7.25) circle (4pt);
+\draw[thick] (5.25,9.25) circle (4pt);
+\draw (0,0) rectangle (10,10);
+\node[right] at (10.4,7.25) {seed of the hatched tile};
+\draw[-{Stealth[length=4pt]}] (10.35,7.25)--(8.55,7.25);
+\node[right] at (10.4,4.5) {hatched tile $=$ square $Q_s$};
+\draw[-{Stealth[length=4pt]}] (10.35,4.5)--(6.2,4.5);
+\node[right] at (10.4,1.75) {triangle of that seed at time $T$};
+\draw[-{Stealth[length=4pt]}] (10.35,1.75)--(6.6,1.75);
+\end{tikzpicture}
+\caption{Tiling the torus (outer square, sides identified) by seeds. Grid squares are tiles of side at most $r\approx m/40$. The seed of the hatched tile is the open circle at its north-east; at time $T=\lfloor m/4\rfloor$ its triangle (grey) has legs about $5r\approx m/8$, and the hatched tile, drawn as a full tile of side $r$, is its terminal square $Q_s$, where all three slacks are at least $r$ (Lemma~\ref{lem:cover}); a shorter last tile of an axis is only contained in its square. The drawing is schematic and not to scale: the torus has about $40$ tiles per side, not $10$, so a leg spans about an eighth of the side, not half. The dotted triangle belongs to the seed (second open circle) of the tile with the thick outline; parts beyond an edge of the square continue on the opposite side. Triangles of different seeds overlap, and then use the same instructions at a common site.}\label{fig:tiling}
+\end{figure}
+
+For each torus site $v$ let $k(v)$ be the index of its tile and $z(v)\in Q_{s_{k(v)}}$ its representative, the lift of $v$ in the terminal square of its seed (Figure~\ref{fig:tiling}). Run the face processes $X^{k,i}$ of all $K$ seeds and the reference $U$ with the same instructions, and let $Y^k_t=\min_iX^{k,i}_t$. Define~the~event
+\[
+ E=\bigl\{X^{k(v),i}_T(z(v))=U_T(v)\text{ for every }v\in\tor_m\text{ and }i\in\{1,2,3\}\bigr\}.
+\]
+By Lemmas~\ref{lem:face} and~\ref{lem:cover}(b), $\P(E^c)\le3m^2\cdot4e^{-r}$. Put $m_1=1600$. For $m\ge m_1$ we have $m\ge82$ and $12m^2e^{-m/80}\le1/2$: at $m=1600$ the left side is $12\cdot1600^2e^{-20}<0.07$, and $m^2e^{-m/80}$ decreases for $m\ge160$. Hence $\P(E)\ge1/2$ for $m\ge m_1$ and $p\le p_1$. This probability cutoff $m_1$ is much larger than the geometric range $m\ge40$ of Lemma~\ref{lem:cover}.
+
+\subsection{Reported instructions}
+Fix instructions $I_{t,v}$ for $1\le t\le T$. Let $C_t\subset\tor_m$ be the set of images of all conflicts at time $t$ of all $K$ triangles (Definition~\ref{def:conflict}). The \emph{reported instructions} are
+\[
+ R_{t,v}=\begin{cases}\Iplus&v\in C_t\text{ and }I_{t,v}=\Mi,\\ I_{t,v}&\text{otherwise.}\end{cases}
+\]
+The set $C_t$ is determined by the instructions before time $t$.
+
+\begin{lemma}[Domination]\label{lem:domination}\leavevmode
+\begin{enumerate}[thm,label=\textup{(\alph*)}]
+\item The process driven by the reported instructions from the all-plus frame equals~$U_t$ for~$t\le T$.
+\item Let $\sigma$ be any frame that is plus at the images of all seeds, and let $P_t$ be the process driven by the reported instructions from $P_0=\sigma$. Then $P_t(\bar z)\ge Y^k_t(z)$ for every seed $k$, every $t\le T$ and every $z\in\Z^2$.
+\item On $E$, $P_T=U_T$ for every such $\sigma$. Hence on $E$ the composed map $\Phi_{R_T}\circ\cdots\circ\Phi_{R_1}$ is constant on frames that are plus at all seeds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:local} with Lemma~\ref{lem:order}; Lemma~\ref{lem:cover}.
+(a) Induct on $t$. The reported and original instructions differ only at $v\in C_t$ with $I_{t,v}=\Mi$. Such $v$ is the image of a conflict $z$ of some triangle, and by Lemma~\ref{lem:local} the reference vote $\maj_v(U_{t-1})$ is plus, so the reported $\Iplus$ produces the same value.
+
+(b) At $t=0$, $Y^k_0$ is plus only at the seed $s_k$, where $\sigma$ is plus. Suppose the claim holds at $t-1$ and let $z\in\Z^2$, $v=\bar z$. If $z\notin G^k_t$ then $Y^k_t(z)=-$. Let $z\in G^k_t$. If $R_{t,v}=\Iplus$ there is nothing to prove. If $R_{t,v}=\Iminus$, then $I_{t,v}=\Iminus$ (reports change only $\Mi$), so $X^{k,i}_t(z)=-$ for every $i$ and $Y^k_t(z)=-$. If $R_{t,v}=\Mi$, then $I_{t,v}=\Mi$ and $v\notin C_t$, so $z$ is not a conflict of triangle $k$. By the induction hypothesis at the parents and monotonicity of the majority,
+\[
+ P_t(v)=\maj_v(P_{t-1})\ge\maj_z(Y^k_{t-1})\ge\min_i\maj_z(X^{k,i}_{t-1})=\min_iX^{k,i}_t(z)=Y^k_t(z),
+\]
+where the second inequality is the absence of a conflict and the equality uses $z\in G^{k,i}_t$ for every $i$. A plus report requested by another triangle only raises $P_t(v)$.
+
+(c) For each $v$, (b) and the definition of $E$ give $P_T(v)\ge Y^{k(v)}_T(z(v))=U_T(v)$. Since $\sigma$ lies below the all-plus frame, monotonicity and (a) give $P_T\le U_T$.
+\end{proof}
+
+\subsection{The likelihood price}
+\begin{lemma}[Price of repairs]\label{lem:likelihood}
+Let $N=\sum_{t=1}^T|C_t|$ and $\lambda=p/(1-p)$. Then
+\[
+ \P\bigl(\Phi_{I_T}\circ\cdots\circ\Phi_{I_1}\textup{ is constant on frames that are plus at all seeds}\bigr)\ \ge\ \E\bigl[\one_E\,\lambda^N\bigr].
+\]
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:domination}(c); the instruction law $\pi(\Iplus)=\pi(\Iminus)=p$, $\pi(\Mi)=1-2p$.
+All spaces are finite. Write $h=(I_1,\dots,I_T)$ for an instruction history, $\pi(h)=\prod_{t,v}\pi(I_{t,v})$ for its probability, and $\mathcal R(h)$ for its reported history. Let $\mathcal K$ be the set of histories $\rho$ whose composed map is constant on frames that are plus at all seeds. The left side equals $\sum_{\rho\in\mathcal K}\pi(\rho)$, since the instructions themselves have law $\pi$. By Lemma~\ref{lem:domination}(c), $E\subset\{\mathcal R(h)\in\mathcal K\}$, so it suffices to show, for every history $\rho$,
+\begin{equation}\label{eq:pricebound}
+ \sum_{h:\ \mathcal R(h)=\rho}\pi(h)\lambda^{N(h)}\le\pi(\rho).
+\end{equation}
+Sum over $I_T$ first, with $I_1,\dots,I_{T-1}$ fixed; then $C_T$ is fixed. A site $v\notin C_T$ must have $I_{T,v}=\rho_{T,v}$, with weight $\pi(\rho_{T,v})$. A site $v\in C_T$ carries the factor $\lambda$ and has total weight $(1-p)\lambda=p$ if $\rho_{T,v}=\Iplus$ (from $I_{T,v}\in\{\Iplus,\Mi\}$), $p\lambda\le p$ if $\rho_{T,v}=\Iminus$, and $0$ if $\rho_{T,v}=\Mi$. In each case the weight is at most $\pi(\rho_{T,v})$. So the inner sum is at most $\prod_v\pi(\rho_{T,v})$, whatever the earlier instructions; repeating for $T-1,\dots,1$ proves~\eqref{eq:pricebound}.
+\end{proof}
+
+The factor $\lambda$ is charged at every site of $C_t$, including sites whose instruction is already $\Iplus$ or $\Iminus$ and is left unchanged by the report: it is a bound per candidate conflict site. Counting only the changed instructions would not give~\eqref{eq:pricebound}, since at a site with $\rho_{T,v}=\Iplus$ the unchanged preimage $\Iplus$ already carries the full weight $p$. The auxiliary face processes and the reports serve only this bound. The event being priced, that the composed map is constant, is an event of the original rule with its original errors.
+
+\begin{proposition}[One block]\label{prop:block}
+Let $0<p\le p_1$. There is $C_4=C_4(p)$ such that $\gamma_m(p)\ge e^{-C_4m}$ for all $m\ge1$.
+\end{proposition}
+\begin{proof}
+\emph{Inputs:} Lemmas~\ref{lem:pairs}, \ref{lem:cover} and~\ref{lem:likelihood}.
+Let $m\ge m_1$. The block of $\ell_m=1+T$ steps consists of one step followed by $T$ steps. With probability $p^K$ the first step writes plus at the images of all seeds, independently of the later instructions; then the frame after the first step is plus at all seeds, and by Lemma~\ref{lem:likelihood} (applied to steps $2,\dots,1+T$) the remaining $T$ steps map all such frames to one frame with probability at least $\E[\one_E\lambda^N]$. By Jensen's inequality for the convex function $x\mapsto\lambda^x$,
+\[
+ \E[\one_E\lambda^N]=\P(E)\,\E[\lambda^N\mid E]\ge\P(E)\,\lambda^{\E[N\mid E]}\ge\tfrac12\lambda^{2\E N},
+\]
+using $\P(E)\ge1/2$ and $\E[N\mid E]\le\E N/\P(E)$. Each element of $C_t$ is the image of a conflict of some triangle, so Lemma~\ref{lem:pairs} gives $\E N\le C_3KT$. With $K\le80^2$ and $T\le m/4$,
+\[
+ \gamma_m(p)\ \ge\ \tfrac12\,p^{K}\lambda^{2C_3KT}\ \ge\ \exp\bigl(-80^2\log(1/p)-1-3200\,C_3\,m\log(1/\lambda)\bigr).
+\]
+For $m<m_1$, the block is constant if its first step uses no majority instruction, which has probability $(2p)^{m^2}\ge p^{m_1m}$, since a constant map stays constant under the later steps. Both cases give $\gamma_m(p)\ge e^{-C_4m}$ with
+\[
+ C_4=\max\bigl\{m_1\log(1/p),\ 80^2\log(1/p)+1+3200\,C_3\log(1/\lambda)\bigr\}.\qedhere
+\]
+\end{proof}
+
+Proposition~\ref{prop:block} prices one successful construction: it bounds the probability of coalescence within a block from below by $e^{-O(m)}$, and it does not claim that this construction is the most likely way to coalesce.

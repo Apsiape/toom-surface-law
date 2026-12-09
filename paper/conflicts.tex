@@ -1,0 +1,95 @@
+\section{Corner conflicts}\label{sec:conflicts}\suppressfloats[t]
+\subsection{The minimum of the face processes}
+For one seed put $Y_t=\min_iX^i_t$ on the lift. Then $Y_t=-$ outside $G_t$ and $Y_0$ is plus exactly at the seed. The minimum is the natural lower comparison for the true dynamics inside the triangle, but it is not automatically one: the majority of a minimum can be smaller than the minimum of the majorities (Figure~\ref{fig:conflict}).
+
+\begin{definition}[Conflict]\label{def:conflict}
+For $t\ge1$, a site $z\in G_t$ is a \emph{conflict} at time $t$ if
+\begin{equation}\label{eq:conflict}
+ \maj_z(Y_{t-1})<\min_{1\le i\le3}\maj_z(X^i_{t-1}),
+\end{equation}
+where $\maj_z$ is the majority on $N(z)$ in the lift.
+\end{definition}
+Whether $z$ is a conflict depends only on the face processes at time $t-1$, hence only on the instructions up to time $t-1$, and not on the instruction used at time $t$.
+
+\begin{lemma}[Conflicts need two faces]\label{lem:local}
+Let $u,x^1,x^2,x^3\in\{+,-\}^{3}$ be values on the three parents (self, east, north), with $x^i\le u$ for each $i$, and put $y=\min_ix^i$. If $\maj(y)<\nobreak\min_i\maj(x^i)$, then $\maj(u)=+$ and $x^i\ne u$ for at least two indices $i$. Of the $9^3=729$ admissible tuples, exactly $42$ satisfy $\maj(y)<\nobreak\min_i\maj(x^i)$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} none; the count is checked in Appendix~\ref{app:programs}.
+If $\maj(y)<\min_i\maj(x^i)$ then $\min_i\maj(x^i)=+$, and $\maj(u)\ge\maj(x^1)=+$. Suppose $x^j=u$ for all $j\ne i$. Then
+\[
+ y=\min(x^i,u)=x^i\quad\text{and}\quad\min_j\maj(x^j)=\min(\maj(x^i),\maj(u))=\maj(x^i)=\maj(y),
+\]
+a contradiction. A parent admits nine states (the reference value and the three face values, with each face value at most the reference value), which gives the $729$ tuples.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=.72,every node/.style={font=\small}]
+\begin{scope}
+\fill[black!8] (0,0)--(-5,0)--(0,-5)--cycle;
+\fill[black,fill opacity=.2] (0,0)--(-.55,0)--(-.55,-4.45)--(0,-5)--cycle;
+\fill[black,fill opacity=.2] (0,0)--(0,-.55)--(-4.45,-.55)--(-5,0)--cycle;
+\fill[black,fill opacity=.2] (-5,0)--(-4.2,0)--(0,-4.2)--(0,-5)--cycle;
+\draw[thick] (0,0)--(-5,0)--(0,-5)--cycle;
+\node[right] at (.15,-3.7) {face 1};
+\node[above] at (-2.5,.15) {face 2};
+\node[below left] at (-2.6,-2.6) {face 3};
+\draw[densely dashed,thick] (-.15,-.15) rectangle (.15,.15);
+\draw[thin] (.15,.15)--(1.77,-.01);
+\draw[thin] (.15,-.15)--(1.77,-3.03);
+\end{scope}
+\begin{scope}[shift={(2.2,-2.6)},scale=.72]
+\draw (-.6,-.6) rectangle (3.6,3.6);
+\draw[dashed] (2.5,-.3)--(2.5,3.3);
+\draw[dashed] (-.3,2.5)--(3.3,2.5);
+\foreach \i in {0,1,2,3}{\foreach \j in {0,1,2,3}{
+ \ifnum\i<3 \ifnum\j<3 \fill[black!45] (\i,\j) circle (2.6pt);\else \draw (\i,\j) circle (2.6pt);\fi
+ \else \draw (\i,\j) circle (2.6pt);\fi}}
+\fill (2-.14,2-.14) rectangle (2+.14,2+.14);
+\draw[thick] (2,2) circle (6pt);
+\draw[thick] (3,2) circle (6pt);
+\draw[thick] (2,3) circle (6pt);
+\node at (1.5,1.5) {$z$};
+\draw[thin] (3.3,2)--(3.6,2);
+\node[right] at (3.6,2) {$z{+}e_1$};
+\draw[thin] (2,3.3)--(2,3.6);
+\node[above] at (2,3.6) {$z{+}e_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where repairs happen. The shading represents the regions of largest disagreement probability inside each half-plane: at a site of its half-plane, $X^i$ differs from the reference $U$ with probability at most $4e^{-\rho_i}$ (Lemma~\ref{lem:face}). A conflict needs two face processes to differ from the reference among the parents of one site (Lemma~\ref{lem:local}). At positive noise, conflicts have an exponentially decaying probability away from the regions where two faces meet (darker; Lemma~\ref{lem:pairs}), although they can also occur at interior sites (Remark~\ref{rem:interior}); the rest of $G_t$ is light grey. The inset enlarges the north-east corner: filled dots are sites of the triangle, open dots are outside it, and the dashed lines separate the two along faces~1 and~2. The parents of the corner site $z$ (black square) are $z$, its east neighbour $z+e_1$ and its north neighbour $z+e_2$ (ringed); two of them lie outside the triangle, so the majority of the minimum $Y$ at $z$ is minus.}\label{fig:conflict}
+\end{figure}
+
+\subsection{The expected number of conflicts}
+For $z\in G_t$ and $i\in\{1,2,3\}$ let $J_i(t,z)$ be the event that $X^i_{t-1}(w)\ne U_{t-1}(\bar w)$ for some parent $w\in N(z)$. If $z$ is a conflict, apply Lemma~\ref{lem:local} to the values of $U_{t-1}$, $X^1_{t-1}$, $X^2_{t-1}$, $X^3_{t-1}$ on $N(z)$ (admissible by Lemma~\ref{lem:order}): at least two of the events $J_i(t,z)$ occur, and the reference vote $\maj_z(U_{t-1})$ is plus.
+
+\begin{lemma}[Bounded conflicts per triangle and step]\label{lem:pairs}
+Let $0<p\le p_1$, $m\ge4$ and $1\le t\le T_m$. For every seed and every integer $k_0\ge0$, the expected number of conflicts at time $t$ at sites of $G_t$ with at most one slack below $k_0$ is at most $36e\sum_{k\ge k_0}(2k+1)e^{-k}$. In particular, the expected number of all conflicts at time $t$ is at most
+\[
+ C_3=36e^2\,\frac{e+1}{(e-1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:face}; Lemma~\ref{lem:local} with Lemma~\ref{lem:order}.
+For $z\in G_t$ and each parent $w\in N(z)$ we have $\rho_i(t-1,w)\ge\rho_i(t,z)-1$ for every $i$: for face~1, $a_{t-1}-x_w\ge a_t-(x_z+1)$; face~2 is the same; for face~3, $x_w+y_w-b_{t-1}\ge x_z+y_z-b_t-1$. If $\rho_i(t,z)\ge1$, all parents lie in $G^i_{t-1}$, and Lemma~\ref{lem:face} at time $t-1$ (for $t-1=0$ the face process equals the reference on $G^i_0$) gives
+\[
+ \P(J_i(t,z))\le3\cdot4e^{-(\rho_i(t,z)-1)}=C_2e^{-\rho_i(t,z)},\qquad C_2=12e,
+\]
+and the same bound holds trivially if $\rho_i(t,z)=0$. For $i\ne j$,
+\[
+ \P\bigl(J_i(t,z)\cap J_j(t,z)\bigr)\le\min\{\P(J_i),\P(J_j)\}\le C_2e^{-\max(\rho_i(t,z),\rho_j(t,z))}.
+\]
+At fixed $t$, each pair of slacks $(\rho_i,\rho_j)$ determines the lifted site, since $(x,y)$ is determined by each of ${(a_t-x,a_t-y)}$, ${(a_t-x,x+y-b_t)}$ and ${(a_t-y,x+y-b_t)}$; and on $G_t$ all slacks are nonnegative. At a site with at most one slack below $k_0$, every pair of slacks has maximum at least $k_0$, and exactly $2k+1$ pairs of nonnegative integers have maximum $k$. Therefore, summing over the sites $z\in G_t$ with $\max(\rho_i,\rho_j)\ge k_0$,
+\[
+ \sum_z\P\bigl(J_i\cap J_j\bigr)\le C_2\!\!\sum_{\substack{r,r'\ge0\\ \max(r,r')\ge k_0}}\!\!e^{-\max(r,r')}=C_2\sum_{k\ge k_0}(2k+1)e^{-k}.
+\]
+Summing over the three pairs gives the first bound, since $3C_2=36e$. For $k_0=0$ the sum is $\sum_{k\ge0}(2k+1)e^{-k}=e(e+1)/(e-1)^2$, which gives $C_3$. The faces need not be independent.
+\end{proof}
+
+\begin{remark}[Without errors]\label{rem:noiseless}
+At $p=0$ each face process is exactly its half-plane, so $Y_t$ is the indicator of $G_t$, and a site of $G_t$ is a conflict exactly when at most one of its parents lies in $G_{t-1}$. Then the conflicts are exactly at the corners: the north-east corner at every step on which $a_t=a_{t-1}$ (the clean rule erodes the right-angle corner of a plus triangle), and the two acute corners at the steps on which, in addition, face~3 advances. The number of conflicts at time $t$ is $\one[a_t=a_{t-1}](1+2\cdot\one[b_t=b_{t-1}-1])$, which repeats the pattern $1,3,3,3,1,3,3,0$ with period $8$: seventeen conflicts every eight steps (Appendix~\ref{app:programs}). These are the repairs that hold the corners against erosion. With errors, conflicts can also occur away from the corners (Remark~\ref{rem:interior}), but by Lemma~\ref{lem:pairs} their expected number per step stays bounded, and the expected number at sites with at most one slack below $k_0$ is $O((k_0+1)e^{-k_0})$.
+\end{remark}
+
+\begin{remark}[An interior conflict]\label{rem:interior}
+At positive noise a conflict need not sit at a corner. Take $m\ge16$, the seed $s=0$, the instruction $\Iminus$ at the origin at time~$1$, and $\Mi$ at every other point of the backward cone of $(z,4)$, where $z=(-1,-1)$; these instructions have positive probability for every $p\in(0,1/2)$. Then $z\in G_4$ with slacks $(1,1,1)$, and $U_3$ is plus on its parents $z$, $z+e_1$, $z+e_2$, where $(X^1_3,X^2_3,X^3_3)$ takes the values $(+,+,-)$, $(-,+,+)$ and $(+,-,+)$. Each face process votes plus at $z$ while all three parent minima are minus, so $z$ is a conflict at time~$4$, although none of its slacks vanishes. The values follow by hand from Section~\ref{sec:faces}.
+\end{remark}

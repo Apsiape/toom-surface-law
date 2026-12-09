@@ -1,0 +1,57 @@
+\section{Three moving half-planes}\label{sec:faces}
+\subsection{Faces, slacks and face processes}
+Fix a seed $s\in\Z^2$ and write lifted sites as $z=s+(x,y)$. Put
+\[
+ a_t=-\lfloor t/8\rfloor,\qquad b_t=-\lfloor 3t/4\rfloor,
+\]
+\[
+ G^1_t=\{x\le a_t\},\qquad G^2_t=\{y\le a_t\},\qquad G^3_t=\{x+y\ge b_t\},\qquad G_t=G^1_t\cap G^2_t\cap G^3_t ,
+\]
+and define the \emph{slacks} of $z$ at time $t$ by
+\[
+ \rho_1(t,z)=a_t-x,\qquad \rho_2(t,z)=a_t-y,\qquad \rho_3(t,z)=x+y-b_t,
+\]
+so that $z\in G^i_t$ exactly when $\rho_i(t,z)\ge0$. Then $a_{t-1}\ge a_t$ and $b_t\le b_{t-1}\le b_t+1$; $G_0=\{s\}$; and $G_t$ is the triangle with right-angle corner $s+(a_t,a_t)$ and legs of length $l_t=2a_t-b_t$, with $t/2-1\le l_t\le t/2+2$ (Figure~\ref{fig:triangle}). Face~$i$ is the boundary line of $G^i_t$. The corners are the sites of $G_t$ at which two slacks vanish.
+
+The speeds are chosen against the clean dynamics. Without errors, Toom's rule keeps the plus half-planes $\{x\le a\}$ and $\{y\le a\}$ fixed (a boundary site keeps two plus parents, itself and its north or east neighbour), and it advances $\{x+y\ge b\}$ by one per step. The faces lag slightly behind: faces 1 and 2 retreat at average speed $1/8$, and face 3 advances at $3/4<1$. This lag gives the errors room.
+
+For $i\in\{1,2,3\}$ the \emph{face process} $X^i$ is the process on the lift defined as follows. At time $0$, $X^i_0(z)=+$ for $z\in G^i_0$ and $X^i_0(z)=-$ otherwise. At time $t\ge1$, $X^i_t(z)=-$ for $z\notin G^i_t$, and for $z\in G^i_t$ the value $X^i_t(z)$ is $+$, $-$ or $\maj_z(X^i_{t-1})$ according as $I_{t,\bar z}$ is $\Iplus$, $\Iminus$ or $\Mi$. Different lifts of one torus site use the same instruction. For another seed we use the translated objects.
+
+\begin{lemma}[Order]\label{lem:order}
+$X^i_t(z)\le U_t(\bar z)$ for all $i$, $t\ge0$ and $z\in\Z^2$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} monotonicity of the maps $\Phi_I$.
+At $t=0$ the reference is all plus. If the inequality holds at $t-1$, then at $z\notin G^i_t$ the left side is $-$, and at $z\in G^i_t$ both sides are updated from the parents with the same instruction, by a nondecreasing map.
+\end{proof}
+
+\subsection{The face estimate}
+\begin{lemma}[Face estimate]\label{lem:face}
+Let $0<p\le p_1$, $m\ge4$ and $0\le t\le T_m$. For every seed, every $i$ and every $z\in G^i_t$,
+\begin{equation}\label{eq:face}
+ \P\bigl(X^i_t(z)\ne U_t(\bar z)\bigr)\le4e^{-\rho_i(t,z)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:torus} with $\delta=1/8$; Lemma~\ref{lem:order}; the facts on $a_t,b_t$ above.
+Suppose $X^i_t(z)\ne U_t(\bar z)$ with $z\in G^i_t$. We build a backward path of disagreements. At a point $(w,u)$ with $w\in G^i_u$, $u\ge1$ and $X^i_u(w)\ne U_u(\bar w)$, the instruction must be $\Mi$ (a constant instruction gives both processes the same value), and by Lemma~\ref{lem:order} the face process votes $-$ while the reference votes $+$. So some parent differs between the two processes. Call $\{w,w+e_2\}$ (self, north), $\{w,w+e_1\}$ (self, east) and $\{w+e_1,w+e_2\}$ (east, north) the \emph{preferred pairs} of faces $1$, $2$ and $3$. Step to a differing parent in the preferred pair of face $i$ if there is one, and otherwise to any differing parent. In the second case both preferred parents are common to the two processes; if both were $+$, the face process would have two plus parents and could not vote $-$; so one of them is $-$ in the reference and the step is marked. Continue while the new point lies in the face, $w\in G^i_u$. The path cannot reach time $0$ inside the face, since $X^i_0=U_0=+$ on $G^i_0$; so after some number $n\le t$ of steps it reaches a point outside the face. Every step that is not to a preferred parent is marked.
+
+Let $D=\rho_i(t,z)$ and let $J$ be the number of non-preferred steps among the $n$ steps. For face~1, preferred steps keep $x$ and non-preferred (east) steps increase it by one, so the slack of the endpoint is
+\[
+ a_{t-n}-(x+J)=D+\lfloor t/8\rfloor-\lfloor(t-n)/8\rfloor-J\ \ge\ D+n/8-1-J .
+\]
+Face~2 is the same with $y$. For face~3, preferred steps increase $x+y$ by one and non-preferred (self) steps keep it, so the endpoint slack is
+\[
+ D+(n-J)-\bigl(\lfloor3t/4\rfloor-\lfloor3(t-n)/4\rfloor\bigr)\ \ge\ D+n/4-1-J .
+\]
+The endpoint lies outside the face, so its slack is at most $-1$. In every case $J\ge D+n/8$; in particular the path has at least $n/8$ marked steps, and $n\ge J\ge D$. Hence the event in~\eqref{eq:face} is contained in $\bigcup_{n\ge\max(1,D)}B^{1/8}_n(z,t)$, and Lemma~\ref{lem:torus} gives the bound
+\[
+ \sum_{n\ge\max(1,D)}2e^{-n}\le\frac{2e}{e-1}e^{-D}\le4e^{-D}.\qedhere
+\]
+\end{proof}
+
+The bound~\eqref{eq:face} is pointwise. It does not confine the disagreements of $X^i$ to a strip along face~$i$; it makes them exponentially unlikely far from it.
+
+\begin{remark}[Where smallness of $p$ enters]\label{rem:small}
+The proof needs paths with at least $n/8$ marked steps to be exponentially rare in $n$, which is Lemma~\ref{lem:torus} at mark density $1/8$; this is where $p\le p_1$ is used, and the hypothesis is not a formality. Heuristically, errors make a plus boundary drift inward, so the retreat speed $1/8$ of faces~1 and~2 must exceed that drift and the advance $3/4$ of face~3 must stay below the speed of the noisy front; the contour estimate secures both margins at small $p$. The estimate allows arbitrary errors in the reference, including errors next to the moving faces.
+\end{remark}

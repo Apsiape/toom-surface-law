@@ -1,0 +1,63 @@
+\section{Proof of Theorem~\ref*{thm:A}}\label{sec:proofA}
+\subsection{The upper bound}
+\begin{lemma}[Blocks forget]\label{lem:blocks}
+Let $q\in(0,1]$ and suppose that a block of $\ell$ consecutive steps composes to a constant map with probability at least $q$, for every block. Then for all laws $\mu,\nu$ and all $t\ge0$, $\|\mu K^t-\nu K^t\|_\TV\le(1-q)^{\lfloor t/\ell\rfloor}$, and if some loading and reader keep the bit at time $t$ then $\|\mu_1K^t-\mu_0K^t\|_\TV\ge1/3$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} independence of the instructions in disjoint blocks.
+Draw $X_0\sim\mu$ and $X'_0\sim\nu$ and drive both with the same instructions. The disjoint blocks $[j\ell,(j+1)\ell)$, $0\le j<\lfloor t/\ell\rfloor$, use independent instructions; if one of them composes to a constant map, then $X_t=X'_t$. So $\|\mu K^t-\nu K^t\|_\TV\le\P(X_t\ne X'_t)\le(1-q)^{\lfloor t/\ell\rfloor}$. If $(\mu_0,\mu_1,D)$ keeps the bit at time $t$, then $\sum_\sigma(\mu_1K^t-\mu_0K^t)(\sigma)D(\sigma)\ge1/3$, and the left side is at most the total variation distance because $0\le D\le1$.
+\end{proof}
+
+By Proposition~\ref{prop:block}, the hypothesis holds with $\ell=\ell_m$ and $q=\gamma_m(p)\ge e^{-C_4m}$ for $p\le p_1$ and all $m\ge1$. This proves Theorem~\ref{thm:A}(i) with any $C_p\ge C_4$, and no loading and reader keep the bit once $\lfloor t/\ell_m\rfloor>e^{C_4m}\log3$, since then
+\[
+ (1-e^{-C_4m})^{\lfloor t/\ell_m\rfloor}<e^{-\log3}=1/3.
+\]
+As $\ell_m(e^{C_4m}\log3+1)\le e^{C_pm}$ for a suitable $C_p$ and all $m\ge1$, this gives $\tau_m(p)\le e^{C_pm}$.
+
+\subsection{The lower bound}
+The lower bound combines the planar convergence theorem of de Maere and Ponselet with restarts on the torus; it is the case $P=1$ of the argument of Proposition~\ref{prop:lower}, where Toom's rule needs no auxiliary process and the constants are explicit. Let $U^{\rm pl}$ be Toom's rule on $\Z^2$ started from all plus (Section~\ref{sec:paths}), put $\pi_n=\P(U^{\rm pl}_n(0)=-)$, and let $a$ and $B_0$ be as in the remark after Lemma~\ref{lem:toomgraph}, so that $a,B_0\le C_0$.
+
+\begin{lemma}[Planar convergence]\label{lem:planar}
+Let $0<p\le p_1$. Then $\pi_n\le1/12$ for all $n\ge0$. There are a number $\pi_\infty$ and a constant $C=C(p)<\infty$ such that $|\pi_n-\pi_\infty|\le C\sigma_0^n$ for all $n\ge0$, where $\sigma_0=12B_0p^{1/a}\le6(36e)^{-8}<e^{-8}$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:toomgraph}; \cite[assumptions~(A1), (A2), Lemma~2 and Theorem~1]{dmp12}.
+If $U^{\rm pl}_n(0)=-$, then $n\ge1$, and by Lemma~\ref{lem:toomgraph}(iv) some $\Gamma\in\cG(0,n)$ has all its distinguished vertices errors; each of these distinct space-time points carries the instruction $\Iminus$. Since $C_0p^{1/C_0}=\theta/2$ and $\theta\le(36e)^{-8}$, Lemma~\ref{lem:toomgraph}(ii) and~(iii) give
+\[
+ \pi_n\le\sum_{e\ge0}C_0^{\,e+1}p^{(e+1)/C_0}=\frac{\theta}{2-\theta}\le\frac1{12}.
+\]
+
+Toom's rule with independent errors at rate $p$ is a probabilistic cellular automaton in the sense of \cite[Section~2]{dmp12}, with the neighbourhood $N(0)$ of three sites and the majority as deterministic rule. Given the past, the new value at $z$ is opposite to the clean vote with probability $p$, so~(A1) holds with $\eps=p$. The law of the new value depends on the previous frame only through the clean vote, and replacing the value of one parent by the sign of the clean vote leaves the clean vote unchanged, by monotonicity; so the two laws compared in~(A2) coincide, and~(A2) holds with $\alpha=0$. The all-plus frame belongs to the class $\mathcal B^{(+)}(K,\eps')$ of initial laws with $K=1$ and $\eps'=0$. In the proof of \cite[Lemma~2]{dmp12} (Section~6 there, used in~(29) and~(31)) the rate is $\sigma_0=|N(0)|\,(\alpha+4B_0\tilde\eps^{\,1/a})$ with $\tilde\eps=\max\{\eps,\eps'\}$ (the neighbourhood size is denoted $R$ there and the rate $\sigma$), here $\sigma_0=12B_0p^{1/a}$, and the series there converge when $B_0\tilde\eps^{\,1/a}<1$ and $\sigma_0<1$. Since $a,B_0\le C_0$ and $p<1$,
+\[
+ \sigma_0\le12C_0p^{1/C_0}=6\theta\le6(36e)^{-8}<e^{-8},
+\]
+so both conditions hold; that is, $p$ and $\eps'=0$ lie below the threshold $\eps^*(0)$ of Theorem~1 there. That theorem, applied to the indicator of a minus at the origin, gives $\pi_\infty$ and $C$.
+\end{proof}
+
+\emph{Restarts on the torus.} Let $m\ge16$ and $s=\lfloor m/8\rfloor\ge2$. For $r\ge0$ let $U^{[r]}$ be the process on $\tor_m$ that is all plus at time $r$ and is driven by the instructions $I_t$, $t>r$, of the grand coupling; so $U^{[0]}=U$. For $r\le r'$ and $t\ge r'$, monotonicity gives $U^{[r]}_t\le U^{[r']}_t$, and two such processes that agree at some time agree at all later times. If $t-r\le2s\le m/4$, the value $U^{[r]}_t(v)$ is determined by the instructions in the backward cone of a lift of $(v,t)$ down to time $r+1$, whose time slices have side at most $2s<m$; as in the proof of Lemma~\ref{lem:torus} these instructions are independent with the instruction law, so $\P(U^{[r]}_t(v)=-)=\pi_{t-r}$.
+
+Let $t\le e^m$ and $v\in\tor_m$. If $t\le2s$, then $\P(U_t(v)=-)=\pi_t\le1/12$. Otherwise put $r_i=is$ for $0\le i\le n$, where $n$ is the largest integer with $ns\le t-s$, and $r_{n+1}=t-s$; consecutive restarts are at most $s$ apart. At time $r_{i+1}+s\le t$ the processes $U^{[r_i]}$ and $U^{[r_{i+1}]}$ have ages $r_{i+1}+s-r_i$ and $s$, both in $[s,2s]$, and they are ordered, so by Lemma~\ref{lem:planar}
+\[
+ \P\bigl(U^{[r_i]}_{r_{i+1}+s}(w)\ne U^{[r_{i+1}]}_{r_{i+1}+s}(w)\bigr)=\pi_{r_{i+1}+s-r_i}-\pi_s\le2C\sigma_0^s
+\]
+for every site $w$. A union bound over the $m^2$ sites and the $n+1\le t/s$ consecutive pairs gives $\P(U_t\ne U^{[t-s]}_t)\le2Cm^2(t/s)\sigma_0^s$, and $U^{[t-s]}_t(v)$ is minus with probability $\pi_s\le1/12$. Since $t/s\le e^m$ and $\sigma_0^s\le\sigma_0^{m/8-1}$,
+\[
+ \P(U_t(v)=-)\le\tfrac1{12}+2C\sigma_0^{-1}m^2\bigl(e\,\sigma_0^{1/8}\bigr)^m\le\tfrac1{12}+2C\sigma_0^{-1}m^2e^{-3m},
+\]
+because $e\,\sigma_0^{1/8}\le e\,(6(36e)^{-8})^{1/8}<e^{-3}$. The right side is at most $1/3$ once $m\ge m_2(p)$, for some $m_2(p)\ge16$. By the symmetry between the two signs, the process from all minus is plus at $v$ with the same probability. Hence the two constant frames as loading and the reader $D(\sigma)=\one[\sigma(v)=+]$ keep the bit at every $t\le e^m$, for $m\ge m_2(p)$. This is Theorem~\ref{thm:A}(ii), with $c_p=1$.
+
+A finite-torus bound of this form, with explicit constants, also appears in Gács's exposition of the Berman--Simon proof \cite[Theorem~1]{gacs21}.
+
+\subsection{Coalescence in one block}
+The lower bound in~(iii) is Proposition~\ref{prop:block}. For the upper bound, Lemma~\ref{lem:blocks} with $q=\gamma_m$, which is the exact probability for every block, gives $\|\delta_+K^t-\delta_-K^t\|_\TV\le(1-\gamma_m)^{\lfloor t/\ell_m\rfloor}$. At $t=\lfloor e^{m}\rfloor$ the left side is at least $1/3$ by the lower bound, so $\lfloor t/\ell_m\rfloor\gamma_m\le-\lfloor t/\ell_m\rfloor\log(1-\gamma_m)\le\log3$, and $\gamma_m\le\log3/\lfloor e^m/\ell_m\rfloor\le e^{-m/2}$ for $m\ge m_3$, an absolute constant.
+
+\subsection{Conclusion}
+Put $p_*=p_1$, defined after Lemma~\ref{lem:paths}. For $p<p_*$ the three parts hold with $C_p$ from the upper bound, $c_p=1/2$ and $m_0(p)=\max(m_2(p),m_3)$, which proves Theorem~\ref{thm:A}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:volume}]
+\emph{Inputs:} Theorem~\ref{thm:A}(i), (ii).
+By Theorem~\ref{thm:A}(i), $\tau_m(p)\ge T$ implies $e^{C_pm}\ge T$, so $m^2\ge(\log T)^2/C_p^2$. Conversely, by Theorem~\ref{thm:A}(ii), $m=\max(m_0,\lceil2\log(T+1)\rceil)$ gives $\tau_m(p)\ge\lfloor e^{m/2}\rfloor\ge T$, so for $T\ge3$
+\[
+ V_p(T)\le\max(m_0,\lceil2\log(T+1)\rceil)^2\le C(\log T)^2.\qedhere
+\]
+\end{proof}

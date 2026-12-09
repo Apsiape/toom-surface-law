@@ -1,0 +1,56 @@
+\section{Marked backward paths}\label{sec:paths}
+This section supplies the contour input. It is a path version of Toom's estimate, proved from the single-origin Toom graphs of de Maere and Ponselet and their pruning argument.
+
+\subsection{Single-origin Toom graphs}
+Let $F$ be a one-step eroder in the sense of Definition~\ref{def:eroder} ($P=1$, neighbourhood $\cN$, function $f$). Let $W=(W_s)_{s\ge0}$ be any space-time configuration on $\Z^2$ with $W_0\equiv+$. A space-time point $(w,s)$ with $s\ge1$ is an \emph{error} of $W$ if $W_s(w)=-$ while $(FW_{s-1})(w)=+$.
+
+\begin{lemma}[Single-origin Toom graphs {\cite[Section~5, properties~(P1) and~(P2), inequality~(16) and the count leading to~(21)]{dmp12}}]\label{lem:toomgraph}
+There is a constant $C_0\ge1$, depending only on $f$ and $\cN$, and for each space-time point $(w,s)$ a set $\cG(w,s)$ of finite graphs, each $\Gamma\in\cG(w,s)$ with a distinguished vertex set $\widehat V_\Gamma$, such that the following hold.
+\begin{enumerate}[thm,label=\textup{(\roman*)}]
+\item Each $\Gamma\in\cG(w,s)$ is connected; its vertices are space-time points with time coordinates in $\{0,\dots,s\}$; $(w,s)$ is its only vertex at time $s$; and the two ends of each edge differ in time by at most one.
+\item For each $e\ge0$, at most $C_0^{\,e+1}$ graphs in $\cG(w,s)$ have $e$ edges.
+\item Each $\Gamma\in\cG(w,s)$ with $e$ edges has $|\widehat V_\Gamma|\ge(e+1)/C_0$.
+\item If $W_s(w)=-$, then some $\Gamma\in\cG(w,s)$ has every vertex of $\widehat V_\Gamma$ an error of $W$.
+\end{enumerate}
+\end{lemma}
+
+In \cite[Section~5]{dmp12} these graphs are obtained, for monotone binary eroders, from the trusses of Toom's stability proof; \cite{dmp12} attributes the linear functionals used there to Lemma~12 of \cite{toom80}, the count of graphs to Lemma~3 there and inequality~(16) to Lemma~2 there. We use all of these facts in the form restated in \cite[Section~5]{dmp12}. Property (P1) there gives the connectedness and the unique vertex at the time of the origin, edges are arrows or forks whose time components have absolute value at most one, inequality~(16) reads $(1+2qr^{-1})^{-1}|E_G|+1\le|\widehat V_G|$, and the encoding of a graph with $e$ edges by an Eulerian walk gives at most $B_0^{\,e}$ graphs, where $q,r$ are Toom's constants, $a=1+2q/r$ and $B_0=[2^q(|\cN|^2+2|\cN|)]^2$. We take
+\[
+ C_0=2\max\{1,a,B_0\}.
+\]
+A graph is counted in~(ii) together with its distinguished set, a subset of its at most $e+1$ vertices; even if that set is not determined by the graph, the count is at most $B_0^{\,e}2^{e+1}\le C_0^{\,e+1}$. Inequality~(16) gives $|\widehat V_\Gamma|\ge e/a+1\ge(e+1)/a\ge(e+1)/C_0$, which is~(iii). For Toom's rule $|\cN|=3$, so $B_0\ge225$ and $C_0\ge450$. The distinguished vertices are the identified errors; with the all-plus initial frame there are no negative initial spins, so every distinguished vertex has time at least one. For Toom's rule and the plus-started reference $U$ an error at $(w,s)$ means $U_s(w)=-$ while $\maj_w(U_{s-1})=+$, which happens only if $I_{s,w}=\Iminus$.
+
+\subsection{Marked paths for Toom's rule}
+Let $U^{\rm pl}$ be Toom's rule on $\Z^2$ started from all plus, driven by independent instructions $(I_{s,w})_{s\ge1,w\in\Z^2}$ with the law of Section~\ref{sec:statements}. A \emph{backward path} of length $n$ from $(z,t)$, $1\le n\le t$, is a sequence $z_t=z,z_{t-1},\dots,z_{t-n}$ with $z_{s-1}-z_s\in\{0,e_1,e_2\}$. Its step $s$ (from $z_s$ to $z_{s-1}$, for $t-n<s\le t$) is \emph{marked} if $U^{\rm pl}_{s-1}(w)=-$ for some parent $w\in N(z_s)$. For $\delta\in(0,1]$ let $B^\delta_n(z,t)$ be the event that some backward path of length $n$ from $(z,t)$ has at least $\delta n$ marked steps.
+
+\begin{lemma}[Marked paths]\label{lem:paths}
+Let $\delta\in(0,1]$ and suppose $\theta:=2C_0p^{1/C_0}\le1/2$ and $36\,\theta^\delta\le e^{-1}$. Then $\P(B^\delta_n(z,t))\le2e^{-n}$ for every $z\in\Z^2$ and $1\le n\le t$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:toomgraph} for Toom's rule; independence of the instructions.
+Put $k=\lceil\delta n\rceil$. On $B^\delta_n(z,t)$ there are a backward path (at most $3^n$ choices), a set $L$ of $k$ marked steps (at most $2^n$ choices) and, for each step $s\in L$, a parent $\rho_s\in N(z_s)$ at time $s-1$ with $U^{\rm pl}_{s-1}(\rho_s)=-$ (at most $3^n$ choices). Distinct steps give roots $(\rho_s,s-1)$ at distinct times. By Lemma~\ref{lem:toomgraph}(iv) each root has a graph $\Gamma_s\in\cG(\rho_s,s-1)$ all of whose distinguished vertices are errors. Go through the roots in order of decreasing time and retain $\Gamma_s$ if it is vertex-disjoint from all graphs retained before; let $L'\subset L$ index the retained graphs (at most $2^n$ choices).
+
+Every root time is occupied by a retained graph. This is clear if $\Gamma_s$ is retained. Otherwise $\Gamma_s$ shares a vertex $v$ with a retained $\Gamma_{s'}$ whose root time $s'-1$ is larger than $s-1$; by Lemma~\ref{lem:toomgraph}(i), $v$ has time at most $s-1$, and a path in the connected graph $\Gamma_{s'}$ from its root to $v$ changes time by at most one per edge, so $\Gamma_{s'}$ has a vertex at time $s-1$. A connected graph with $e$ edges occupies at most $e+1$ time levels. Hence, writing $e_s$ for the number of edges of $\Gamma_s$,
+\[
+ b:=\sum_{s\in L'}(e_s+1)\ \ge\ k .
+\]
+The retained graphs are vertex-disjoint, so their distinguished vertices are distinct, and each is an error, which requires the instruction $\Iminus$ there. By independence and Lemma~\ref{lem:toomgraph}(iii), a given retained family has probability at most $p^{\sum_s|\widehat V_{\Gamma_s}|}\le p^{b/C_0}$. For given $L'$ and $b$, the sizes $(e_s)_{s\in L'}$ can be chosen in at most $2^{b-1}$ ways (compositions of $b$) and the graphs in at most $\prod_sC_0^{e_s+1}=C_0^b$ ways (Lemma~\ref{lem:toomgraph}(ii)). Therefore
+\[
+ \P\bigl(B^\delta_n(z,t)\bigr)\le 36^n\sum_{b\ge k}(2C_0p^{1/C_0})^b\le 36^n\cdot2\theta^{k}\le2\,(36\,\theta^{\delta})^n\le2e^{-n}.\qedhere
+\]
+\end{proof}
+
+The greedy pruning and the count of time levels follow \cite[Section~5]{dmp12} closely: there, too, a Toom graph that meets a graph retained earlier is discarded, and the times of a path are counted by an injection into the edges and the connected components of the retained graphs (the selection steps after~(17) and the proof of~(23) there). The new point is the application to backward paths with marked steps, which Sections~\ref{sec:faces} and~\ref{sec:eroders} use for paths of disagreement.
+
+We write $p_1$ for the largest $p\le1/4$ satisfying the hypotheses of Lemma~\ref{lem:paths} with $\delta=1/8$; it depends only on the constant $C_0$ of Toom's rule. Since $36\,\theta^{1/8}\le e^{-1}$ implies $\theta\le1/2$, explicitly $p_1=\bigl((36e)^{-8}/(2C_0)\bigr)^{C_0}$, and $\theta\le(36e)^{-8}$ for $p\le p_1$.
+
+\subsection{Transfer to the torus}
+On the torus, lift sites to $\Z^2$ and write $\bar z$ for the image of $z\in\Z^2$ in $\tor_m$. Backward paths and marked steps are defined on the lift as above, with $U^{\rm pl}_{s-1}(w)$ replaced by $U_{s-1}(\bar w)$; the corresponding event is again denoted $B^\delta_n(z,t)$. Put $T_m=\lfloor m/4\rfloor$.
+
+\begin{lemma}[Marked paths on the torus]\label{lem:torus}
+For every $m\ge4$, $z\in\Z^2$ and $1\le n\le t\le T_m$, the hypotheses of Lemma~\ref{lem:paths} imply $\P(B^\delta_n(z,t))\le2e^{-n}$.
+\end{lemma}
+\begin{proof}
+\emph{Inputs:} Lemma~\ref{lem:paths}.
+Let $\cC(z,t)=\{(z+ae_1+be_2,s): a,b\ge0,\ a+b\le t-s,\ 1\le s\le t\}$ be the backward cone of $(z,t)$. Every backward path from $(z,t)$ and all parents of its points lie in $\cC(z,t)$ together with time $0$. The value of $U$ at a point of the cone is determined by the instructions at the points of its own cone, which lies in $\cC(z,t)$, and by $U_0\equiv+$. The time-$s$ slice of $\cC(z,t)$ lies in a square of side $t-s+1\le m/4+1<m$, so the projection $w\mapsto\bar w$ is injective on each slice, and the instructions $I_{s,\bar w}$, $(w,s)\in\cC(z,t)$, are independent with the instruction law. Assign these instructions to the same lifted points of a planar field. The planar reference then coincides with the lifted torus reference on the cone, and $B^\delta_n(z,t)$ becomes the planar event. Lemma~\ref{lem:paths} applies.
+\end{proof}

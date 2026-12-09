@@ -1,0 +1,72 @@
+\section{Model and statements}\label{sec:statements}
+\subsection{Toom's rule with independent errors}
+Let $\tor_m=(\Z/m\Z)^2$ with $m\ge1$. A \emph{frame} is a map $\sigma\colon\tor_m\to\{+,-\}$, where we identify $+$ with $+1$ and $-$ with $-1$; frames are ordered coordinatewise. Write $e_1=(1,0)$ (east) and $e_2=(0,1)$ (north). The \emph{parents} of a site $z$ are $N(z)=\{z,z+e_1,z+e_2\}$, and the \emph{clean vote} $\maj_z(\sigma)$ is the majority of $\sigma$ on $N(z)$. Toom's rule with independent errors at rate $p\in(0,1/2)$ is the Markov chain $(X_t)_{t\ge0}$ on frames in which, given $X_{t-1}$, the values $X_t(z)$ are independent and $X_t(z)\ne\maj_z(X_{t-1})$ with probability $p$. Its transition kernel is $K=K_{m,p}$.
+
+\paragraph{Instructions.} An \emph{instruction} is one of three symbols: $\Iplus$ (write plus), $\Iminus$ (write minus) and $\Mi$ (take the clean vote). For an instruction field $I=(I_z)_{z\in\tor_m}$ let $\Phi_I$ be the map on frames with $\Phi_I(\sigma)(z)=+$, $-$ or $\maj_z(\sigma)$ according as $I_z=\Iplus$, $\Iminus$ or $\Mi$. Let $(I_{t,z})_{t\ge1,z\in\tor_m}$ be independent with $\P(I_{t,z}=\Iplus)=\P(I_{t,z}=\Iminus)=p$ and $\P(I_{t,z}=\Mi)=1-2p$. For every frame $\sigma$, $\Phi_{I_t}(\sigma)$ has law $K(\sigma,\cdot)$, since a site differs from its clean vote exactly when it receives the constant instruction of the opposite sign. Every map $\Phi_I$ is nondecreasing. Running all initial frames with the same instructions, $X_t=\Phi_{I_t}\circ\cdots\circ\Phi_{I_1}(X_0)$, is the \emph{grand coupling}; it preserves order. The \emph{reference} $U_t$ is the process started from the all-plus frame.
+
+\begin{definition}[Lifetime]\label{def:lifetime}
+A \emph{loading} is a pair of laws $\mu_0,\mu_1$ on frames, and a \emph{reader} is a function $D$ from frames to $[0,1]$, the probability of answering $1$. The triple $(\mu_0,\mu_1,D)$ \emph{keeps the bit at time} $t$ if
+\[
+ \textstyle\sum_\sigma(\mu_1K^t)(\sigma)D(\sigma)\ge2/3\quad\text{and}\quad\sum_\sigma(\mu_0K^t)(\sigma)D(\sigma)\le1/3.
+\]
+The \emph{optimal lifetime} $\tau_m(p)$ is the supremum of the times $t$ at which some loading and some reader keep the bit.
+\end{definition}
+
+The loading may correlate the sites arbitrarily, and the reader may use the entire frame and its own randomness. Put
+\begin{equation}\label{eq:block}
+ \ell_m=1+\lfloor m/4\rfloor,\qquad \gamma_m(p)=\P\bigl(\Phi_{I_{\ell_m}}\circ\cdots\circ\Phi_{I_1}\text{ is a constant map}\bigr).
+\end{equation}
+
+\begin{mainthm}[The surface law for Toom's rule]\label{thm:A}
+There is $p_*>0$ such that for every fixed $p\in(0,p_*)$ there are constants $0<c_p\le C_p<\infty$ and $m_0(p)$ with the following properties.
+\begin{enumerate}[thm,label=\textup{(\roman*)}]
+\item For all $m\ge1$, all laws $\mu,\nu$ on frames and all $t\ge0$, $\|\mu K^t-\nu K^t\|_\TV\le(1-e^{-C_pm})^{\lfloor t/\ell_m\rfloor}$. Hence no loading and no reader keep the bit at any time $t\ge e^{C_pm}$.
+\item For $m\ge m_0(p)$, the two constant frames as loading and the sign at one fixed site as reader keep the bit at every time $t\le e^{c_pm}$.
+\item For $m\ge m_0(p)$, $e^{-C_pm}\le\gamma_m(p)\le e^{-c_pm}$.
+\end{enumerate}
+In particular $\log\tau_m(p)=\Theta_p(m)$.
+\end{mainthm}
+
+The threshold is $p_*=p_1$, the threshold of the contour estimate of Lemma~\ref{lem:paths} at mark density $1/8$; every step of the proof works for $p\le p_1$. The universal quantifier over loadings and readers belongs to the upper bound~(i); the lower bound~(ii) exhibits one loading and one reader. Part~(ii) is the finite-torus form of Toom's theorem \cite{toom80,bs88}; Section~\ref{sec:proofA} proves it from the planar convergence theorem of \cite{dmp12} and Lemma~\ref{lem:toomgraph}. The new content of Theorem~\ref{thm:A} is the upper bound~(i) and the two-sided estimate~(iii).
+
+\begin{corollary}[Volume needed for a given time]\label{cor:volume}
+Fix $p\in(0,p_*)$ and let $V_p(T)$ be the least $m^2$ with $\tau_m(p)\ge T$. Then $c(\log T)^2\le V_p(T)\le C(\log T)^2$ for all $T\ge3$, with constants depending on $p$.
+\end{corollary}
+
+\subsection{Monotone eroders}
+Fix a period $P\ge1$ and, for $j=1,\dots,P$, a finite set $\cN_j\subset\Z^2$ and a nondecreasing, nonconstant function $f_j\colon\{+,-\}^{\cN_j}\to\{+,-\}$. Step $j$ is the map $(F_j\sigma)(z)=f_j\bigl((\sigma(z+u))_{u\in\cN_j}\bigr)$. The \emph{rule} $F$ is the composition of the steps, and it has the same form:
+\[
+ F=F_P\circ\cdots\circ F_1,\qquad (F\sigma)(z)=f\bigl((\sigma(z+u))_{u\in\cN}\bigr),\qquad \cN=\cN_1+\cdots+\cN_P,
+\]
+with $f$ nondecreasing and nonconstant. A set $A\subset\cN$ is \emph{winning} if $f$ takes the value $+$ whenever $\sigma=+$ on $A$; let $\cA$ be the family of minimal winning sets.
+
+\begin{definition}[Eroders and front speeds]\label{def:eroder}
+The rule $F$ is an \emph{eroder} if $\bigcap_{A\in\cA}\operatorname{conv}A=\emptyset$. By Toom's criterion \cite[Theorem~6]{toom80}, in the form of \cite[Section~2]{dmp12}, this holds exactly when $F$ erases every finite island of minus in a plus background. It is \emph{two-sided} if the sign-reversed rule $\sigma\mapsto-F(-\sigma)$ is also an eroder. For a primitive integral linear form $l(z)=l_1x+l_2y$ ($\gcd(l_1,l_2)=1$) put
+\[
+ \alpha(l)=\min_{A\in\cA}\max_{u\in A}l(u),\qquad \beta(l)=\max_{A\in\cA}\min_{u\in A}l(u),\qquad g(l)=\beta(l)-\alpha(l).
+\]
+\end{definition}
+
+One step of $F$ maps the plus half-plane $\{l\le h\}$ to $\{l\le h-\alpha(l)\}$ and the plus half-plane $\{l\ge h\}$ to $\{l\ge h-\beta(l)\}$, so $\alpha(l)$ and $\beta(l)$ are the two \emph{front speeds} in direction $l$. A minus slab $\{h_1<l<h_2\}$ between two plus half-planes with $h_2-h_1>\max_{\cN}l-\min_{\cN}l$ changes its width by $-g(l)$ in one step. Toom's rule ($P=1$, $\cN=N(0)$, $f$ the majority) is a two-sided eroder, and for every $l$ both $\alpha(l)$ and $\beta(l)$ equal the median of $0$, $l(e_1)$ and $l(e_2)$, since its minimal winning sets are the three pairs of parents.
+
+\begin{definition}[Perturbations]\label{def:perturbation}
+Fix $R$ with $\cN_j\subset[-R,R]^2$ for all $j$, a \emph{failure} $\eps\in(0,1)$ and a \emph{floor} $\varphi\in(0,1/2]$. A perturbation of $F$ on $\tor_m$ is a Markov chain $(X_n)_{n\ge0}$ on frames, in microscopic time $n$, such that step $n$ uses $j=j(n)\equiv n\pmod P$, $j\in\{1,\dots,P\}$, and, given $X_{n-1}$: the values $X_n(z)$ are independent; the law of $X_n(z)$ depends only on $X_{n-1}$ on $z+[-R,R]^2$ (and may depend on $z$ and $n$); $X_n(z)\ne f_j\bigl((X_{n-1}(z+u))_{u\in\cN_j}\bigr)$ with probability at most $\eps$; and each sign has probability at least $\varphi$ (so such chains exist only for $\varphi\le\eps$).
+\end{definition}
+
+Lifetimes are defined as in Definition~\ref{def:lifetime}, with $\mu K^t$ replaced by the law of $X_t$ for $X_0\sim\mu$. The noise of Lake and Ro, which replaces a site by a random sign with probability $p$ and applies the rule otherwise \cite[Eq.~(1)]{lr25}, is an example with $\eps=p$.
+
+\begin{mainthm}[Monotone eroders]\label{thm:B}
+Let $F$ be an eroder on $\Z^2$ as above, and fix $R$ and $\varphi$. In each part, the threshold for $\eps$ depends only on $(f_j)$, $R$ and the parameters named. The conclusions hold for every perturbation in the sense of Definition~\ref{def:perturbation} (sites updated independently given the previous frame) with failure below the threshold and floor $\varphi$; the upper bounds hold for all $m\ge1$, every loading and every reader. The constants $c,C$ (and $m_0$ in~(d)) depend also on $\varphi$ and $\eps$.
+\begin{enumerate}[thm,label=\textup{(\alph*)}]
+\item \emph{(Every eroder.)} There are $d_F<2$ and $\eps_F>0$ such that $\eps<\eps_F$ implies
+\[
+ \tau_m\le\exp\bigl(Cm^{d_F}(\log(m+1))^{2-d_F}\bigr).
+\]
+\item \emph{(Equal coordinate speeds.)} If $g(x)=g(y)=0$, then for every $\eta>0$ there is $\eps_\eta>0$ such that $\eps<\eps_\eta$ implies $\tau_m\le\exp(Cm^{1+\eta})$.
+\item \emph{(Unequal speeds.)} If $g(l)>0$ for some primitive $l$, there is $\eps_l>0$ such that $\eps<\eps_l$ implies $\tau_m\le\exp(Cm)$.
+\item \emph{(Two-sided eroders.)} If $F$ is two-sided, then for small $\eps$ the two constant frames as loading and the sign at one fixed site as reader keep the bit at every time $t\le\exp(cm)$ for $m\ge m_0$. Moreover, either $g(l)=0$ for every $l$, and~(b) applies; or $g(l)\ne0$ for some $l$, and then for small $\eps$ the lifetime is at most $\exp(Cm)$, so that $\log\tau_m=\Theta(m)$.
+\item \emph{(Squeezing rules.)} The synchronous squeezing rules \textsf{R}, \textsf{F} and \textsf{M} of \cite{lr25}, with period two, are two-sided eroders with $g(x)=2$, $g(x)=1$ and $g(x-y)=2$ respectively, so the second case of~(d) applies to them. The rule \textsf{T} of \cite{lr25} is a two-sided eroder with $g(l)=0$ for every $l$, so~(b) and the lower bound of~(d) apply to it.
+\end{enumerate}
+\end{mainthm}
+
+In particular every two-sided eroder has $\exp(cm)\le\tau_m\le\exp(Cm^{1+\eta})$ for $m\ge m_0$ at noise below a threshold depending on $\eta$, for each $\eta>0$. For Toom's rule this is all that Theorem~\ref{thm:B} gives; Theorem~\ref{thm:A} is the sharper statement. Part~(c) is stated in the convention of Definition~\ref{def:eroder}, in which minus islands are erased in a plus background, and it needs $g(l)>0$ in that convention. Since $g(-l)=g(l)$ and reversing the two signs replaces $g$ by $-g$ (Lemma~\ref{lem:speeds}), a direction with $g(l)<0$ gives a positive gap for the sign-reversed rule; part~(d) uses this, since for a two-sided eroder the sign-reversed rule is again an eroder.
